@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Георгий & Дарья — 03.09.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Infant:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#470A13;--wine-soft:#631420;--milk:#FAF6F0;--milk-pure:#FFFFFF;--olive:#5A6650;--text-dark:#2B090E;--text-muted:#5C494C;--gold:#C8A46B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--milk);color:var(--text-dark);font-family:'Montserrat',sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden;}
+body.locked{overflow:hidden;height:100vh;}
+#envelope-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;transition:visibility 1.2s ease,opacity 1.2s ease;overflow:hidden;}
+#envelope-overlay.opened{opacity:0;visibility:hidden;pointer-events:none;}
+.door{position:absolute;top:0;width:50.5%;height:100%;background-color:#9FA885;background-image:radial-gradient(circle at 25% 20%,rgba(255,255,255,0.2) 0%,transparent 50%),radial-gradient(circle at 75% 80%,rgba(45,52,32,0.2) 0%,transparent 55%);transition:transform 1.15s cubic-bezier(0.65,0,0.35,1);z-index:2;overflow:hidden;}
+.door-left{left:0;box-shadow:inset -6px 0 14px rgba(35,42,24,0.28);}
+.door-right{right:0;box-shadow:inset 6px 0 14px rgba(255,255,255,0.22),-2px 0 10px rgba(35,42,24,0.35);border-left:1px solid rgba(58,66,42,0.45);}
+.door-pattern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#envelope-overlay.opening .door-left{transform:translateX(-102%);}
+#envelope-overlay.opening .door-right{transform:translateX(102%);}
+.seal-wrapper{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity 0.45s ease,transform 0.45s ease;user-select:none;padding:0 16px;text-align:center;}
+#envelope-overlay.opening .seal-wrapper{opacity:0;transform:scale(0.9);pointer-events:none;}
+.cover-heading{font-family:'Great Vibes',cursive;font-size:clamp(46px,9.5vw,68px);color:#FAF6EE;text-shadow:0 2px 12px rgba(38,44,24,0.55);margin-bottom:14px;line-height:1.1;}
+.wax-seal-btn{width:144px;height:144px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 12px 22px rgba(42,33,18,0.48));transition:transform 0.35s ease;animation:sealFloat 3s ease-in-out infinite;}
+.seal-wrapper:hover .wax-seal-btn{transform:scale(1.06);}
+@keyframes sealFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.seal-caption{margin-top:12px;font-size:11px;font-weight:400;letter-spacing:0.14em;color:#E2E4DF;background:rgba(45,48,42,0.48);padding:5px 14px;border-radius:20px;}
+.top-nav{position:sticky;top:0;z-index:500;background:var(--milk);border-bottom:1px solid rgba(71,10,19,0.15);box-shadow:0 4px 16px rgba(43,9,14,0.08);padding:12px 10px;}
+.top-nav-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(4px,1.8vw,18px);overflow-x:auto;scrollbar-width:none;}
+.top-nav-inner::-webkit-scrollbar{display:none;}
+.top-nav a{color:var(--wine);text-decoration:none;font-size:clamp(9.5px,2.2vw,11.5px);font-weight:500;text-transform:uppercase;letter-spacing:0.11em;padding:6px 10px;border-radius:20px;white-space:nowrap;transition:0.25s;}
+.top-nav a:hover,.top-nav a.active{background:var(--wine);color:var(--milk);}
+#music-btn{position:fixed;bottom:22px;right:22px;z-index:200;width:48px;height:48px;border-radius:50%;background:var(--wine);color:var(--milk);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.28);transition:transform 0.3s;font-size:18px;}
+#music-btn:hover{transform:scale(1.08);}
+#music-btn.playing{animation:spinSlow 8s linear infinite;}
+@keyframes spinSlow{100%{transform:rotate(360deg);}}
+.paper-tear{position:relative;width:100%;height:34px;overflow:hidden;line-height:0;}
+.paper-tear svg{width:100%;height:100%;display:block;}
+.band-wine{background-color:var(--wine);color:var(--milk);position:relative;overflow:hidden;}
+.band-milk{background-color:var(--milk);color:var(--text-dark);position:relative;overflow:hidden;}
+.threads-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.section-inner{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:76px 24px;text-align:center;opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;scroll-margin-top:52px;}
+.section-inner.visible{opacity:1;transform:translateY(0);}
+.dual-title{margin-bottom:34px;line-height:1.02;}
+.dual-title .script-top{display:block;font-family:'Great Vibes',cursive;font-size:clamp(58px,11vw,88px);margin-bottom:-8px;font-weight:400;}
+.dual-title .caps-bottom{display:block;font-family:'Cinzel','Cormorant Infant',serif;font-size:clamp(24px,5vw,38px);letter-spacing:0.1em;text-transform:uppercase;}
+.band-wine .script-top,.band-wine .caps-bottom{color:var(--milk);}
+.band-milk .script-top,.band-milk .caps-bottom{color:var(--wine);}
+#hero{position:relative;z-index:1;min-height:calc(100vh - 48px);width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:48px 16px 44px;scroll-margin-top:48px;}
+.hero-center-names{width:100%;margin:auto 0;text-align:center;}
+.hero-names{width:100%;font-family:'Cinzel','Cormorant Infant',serif;font-size:clamp(52px,12.8vw,136px);color:var(--milk);letter-spacing:0.08em;line-height:1.08;text-transform:uppercase;}
+.hero-amp{font-family:'Great Vibes',cursive;font-size:clamp(58px,11vw,116px);color:var(--milk);display:block;margin:-4px 0;text-transform:none;line-height:0.95;}
+.hero-bottom-date{margin-top:24px;font-family:'Great Vibes',cursive;font-size:clamp(46px,8.5vw,76px);color:rgba(250,246,240,0.92);letter-spacing:0.04em;line-height:1;}
+.welcome-layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:36px;align-items:center;text-align:left;}
+@media(max-width:720px){.welcome-layout{grid-template-columns:1fr;text-align:center;}}
+.welcome-text p{font-size:15px;color:var(--text-dark);margin-bottom:16px;}
+.photo-slot{width:100%;height:380px;background:#F1EBE1;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--wine);font-size:13px;box-shadow:0 8px 24px rgba(43,9,14,0.08);}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:block;}
+.date-ribbon-wrap{position:relative;margin:0 -24px 40px;background:var(--milk);color:var(--wine);padding:14px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.12);}
+.date-ribbon-text{font-family:'Cinzel','Cormorant Infant',serif;font-size:clamp(20px,4.2vw,28px);letter-spacing:0.16em;text-transform:uppercase;}
+.cal-grid-clean{display:grid;grid-template-columns:repeat(7,1fr);gap:16px 8px;max-width:480px;margin:0 auto;font-size:15px;}
+.cal-day-name{font-weight:500;color:rgba(250,246,240,0.85);font-size:13px;margin-bottom:8px;}
+.cal-num{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;color:var(--milk);font-weight:400;}
+.cal-paper-mark{color:var(--wine);font-weight:600;z-index:1;}
+.cal-paper-mark::before{content:"";position:absolute;width:44px;height:34px;background:var(--milk);border-radius:6px 11px 8px 12px/9px 7px 11px 8px;transform:rotate(-3deg);z-index:-1;box-shadow:0 3px 10px rgba(0,0,0,0.22);animation:pulseMark 2.2s ease-in-out infinite;}
+@keyframes pulseMark{0%,100%{transform:rotate(-3deg) scale(1);}50%{transform:rotate(-1deg) scale(1.08);}}
+.places-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;}
+.place-card{background:var(--milk-pure);padding:26px 22px;border:1px solid rgba(71,10,19,0.14);display:flex;flex-direction:column;justify-content:space-between;}
+.place-card h3{font-family:'Cinzel','Cormorant Infant',serif;font-size:21px;color:var(--wine);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em;}
+.place-card p{font-size:14px;color:var(--text-muted);margin-bottom:16px;}
+.place-card .photo-slot{height:220px;margin-bottom:18px;box-shadow:none;}
+.btn{display:inline-block;padding:13px 28px;background:var(--wine);color:var(--milk);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;border:1px solid var(--wine);cursor:pointer;transition:0.3s;}
+.btn:hover{background:var(--wine-soft);transform:translateY(-2px);}
+.btn:disabled{opacity:0.6;cursor:not-allowed;}
+.timeline{position:relative;max-width:480px;margin:0 auto;text-align:left;padding-left:40px;}
+.timeline-track{position:absolute;left:11px;top:10px;bottom:10px;width:1.5px;background:rgba(250,246,240,0.22);}
+.timeline-progress{position:absolute;left:11px;top:10px;width:1.5px;height:0%;background:var(--milk);transition:height 0.2s ease-out;}
+.tl-item{position:relative;margin-bottom:30px;}
+.tl-dot{position:absolute;left:-35px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--wine);border:1.5px solid var(--milk);transition:background 0.3s;}
+.tl-item.active .tl-dot{background:var(--milk);}
+.tl-time{font-family:'Great Vibes',cursive;font-size:42px;color:var(--milk);line-height:1;}
+.tl-desc{font-family:'Cinzel','Cormorant Infant',serif;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(250,246,240,0.92);margin-top:4px;}
+.details-list{display:flex;flex-direction:column;gap:22px;max-width:640px;margin:0 auto;}
+.detail-item{background:var(--milk-pure);padding:26px 24px;border:1px solid rgba(71,10,19,0.14);}
+.detail-icon{width:38px;height:38px;margin:0 auto 12px;color:var(--olive);}
+.rsvp-form{background:var(--milk-pure);padding:34px 26px;border:1px solid rgba(250,246,240,0.2);max-width:480px;margin:0 auto;color:var(--text-dark);}
+.rsvp-input{width:100%;padding:14px 16px;border:1px solid rgba(71,10,19,0.3);font-family:inherit;font-size:14px;margin-bottom:18px;background:var(--milk);color:var(--text-dark);}
+.rsvp-question{margin-bottom:10px;font-size:14px;font-weight:400;}
+.radio-group{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+.radio-btn{flex:1;padding:12px;border:1px solid var(--wine);cursor:pointer;transition:0.25s;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;}
+.radio-btn.selected{background:var(--wine);color:var(--milk);}
+.contacts-grid{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;}
+.contact-person{width:220px;}
+.avatar-slot{width:144px;height:144px;border-radius:50%;margin:0 auto 14px;border:1.5px solid var(--wine);background:#F1EBE1;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--wine);box-shadow:0 6px 18px rgba(43,9,14,0.1);}
+.avatar-slot img{width:100%;height:100%;object-fit:cover;display:block;}
+.contact-role{font-family:'Cinzel','Cormorant Infant',serif;font-size:18px;color:var(--wine);text-transform:uppercase;letter-spacing:0.06em;}
+.contact-phone{color:var(--text-dark);text-decoration:none;font-size:15px;display:block;margin-top:4px;}
+.social-links{display:flex;justify-content:center;gap:12px;margin-top:14px;}
+.social-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--wine);color:var(--wine);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:0.25s;font-weight:600;font-size:12px;}
+.social-btn:hover{background:var(--wine);color:var(--milk);transform:translateY(-2px);}
+.countdown-clean{display:flex;justify-content:center;gap:clamp(18px,5vw,42px);margin:24px 0 28px;flex-wrap:wrap;}
+.cd-unit{text-align:center;min-width:68px;}
+.cd-num-serif{font-family:'Cinzel','Cormorant Infant',serif;font-size:clamp(42px,8vw,64px);color:var(--wine);line-height:1;}
+.cd-lbl-clean{font-size:13px;color:var(--text-muted);margin-top:6px;}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <filter id="realistic-paper-tear" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.14" numOctaves="4" seed="12" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="envelope-overlay">
+  <div class="door door-left">
+<svg class="door-pattern" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-1.5" dy="-1.5" stdDeviation="1.2" flood-color="#ffffff" flood-opacity="0.45"/>
+      <feDropShadow dx="2" dy="2.5" stdDeviation="1.8" flood-color="#3d452b" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="botanicTile" width="240" height="320" patternUnits="userSpaceOnUse">
+      <g filter="url(#emboss)" fill="#a8b18e" stroke="#85906c" stroke-width="0.9">
+        <path d="M25,320 C50,240 85,160 130,70 C152,26 180,10 205,0" fill="none" stroke-width="2.2"/>
+        <path d="M78,220 C44,210 28,182 38,158 C62,166 78,192 78,220 Z"/>
+        <path d="M100,175 C135,178 162,156 165,128 C138,128 112,146 100,175 Z"/>
+        <path d="M120,128 C88,116 72,86 84,60 C108,72 122,98 120,128 Z"/>
+        <path d="M144,82 C176,82 198,60 200,34 C174,36 152,55 144,82 Z"/>
+        <path d="M56,268 C90,274 118,254 122,226 C94,226 68,242 56,268 Z"/>
+        <path d="M195,320 C180,260 176,205 200,155" fill="none" stroke-width="1.6"/>
+        <path d="M188,252 C162,242 152,220 162,202 C180,210 190,230 188,252 Z"/>
+        <path d="M190,206 C214,204 230,186 230,166 C212,168 196,184 190,206 Z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#botanicTile)"/>
+</svg>
+</div>
+  <div class="door door-right">
+<svg class="door-pattern" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-1.5" dy="-1.5" stdDeviation="1.2" flood-color="#ffffff" flood-opacity="0.45"/>
+      <feDropShadow dx="2" dy="2.5" stdDeviation="1.8" flood-color="#3d452b" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="botanicTile" width="240" height="320" patternUnits="userSpaceOnUse">
+      <g filter="url(#emboss)" fill="#a8b18e" stroke="#85906c" stroke-width="0.9">
+        <path d="M25,320 C50,240 85,160 130,70 C152,26 180,10 205,0" fill="none" stroke-width="2.2"/>
+        <path d="M78,220 C44,210 28,182 38,158 C62,166 78,192 78,220 Z"/>
+        <path d="M100,175 C135,178 162,156 165,128 C138,128 112,146 100,175 Z"/>
+        <path d="M120,128 C88,116 72,86 84,60 C108,72 122,98 120,128 Z"/>
+        <path d="M144,82 C176,82 198,60 200,34 C174,36 152,55 144,82 Z"/>
+        <path d="M56,268 C90,274 118,254 122,226 C94,226 68,242 56,268 Z"/>
+        <path d="M195,320 C180,260 176,205 200,155" fill="none" stroke-width="1.6"/>
+        <path d="M188,252 C162,242 152,220 162,202 C180,210 190,230 188,252 Z"/>
+        <path d="M190,206 C214,204 230,186 230,166 C212,168 196,184 190,206 Z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#botanicTile)"/>
+</svg>
+</div>
+  <div class="seal-wrapper" id="open-envelope-btn" role="button" tabindex="0" aria-label="Нажмите, чтобы открыть">
+    <div class="cover-heading">Свадебное приглашение</div>
+    <div class="wax-seal-btn">
+      <svg viewBox="0 0 200 200" width="144" height="144" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="waxBody" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#E5C097"/><stop offset="45%" stop-color="#B98758"/><stop offset="85%" stop-color="#8A5D36"/><stop offset="100%" stop-color="#6B4423"/>
+          </radialGradient>
+          <radialGradient id="waxInner" cx="65%" cy="70%" r="65%">
+            <stop offset="0%" stop-color="#D7AE82"/><stop offset="60%" stop-color="#A67649"/><stop offset="100%" stop-color="#784E2A"/>
+          </radialGradient>
+          <filter id="waxRelief" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="-1" dy="-1" stdDeviation="1.2" flood-color="#F7DFC2" flood-opacity="0.6"/>
+            <feDropShadow dx="1.5" dy="2" stdDeviation="1.5" flood-color="#4A2E14" flood-opacity="0.65"/>
+          </filter>
+        </defs>
+        <path d="M100,14 C122,12 135,28 154,36 C173,44 186,62 184,84 C182,104 192,120 180,140 C168,160 150,166 132,178 C114,190 88,188 68,176 C48,164 26,156 20,134 C14,112 24,94 22,72 C20,50 38,34 58,24 C74,16 84,15 100,14 Z" fill="url(#waxBody)"/>
+        <circle cx="100" cy="100" r="64" fill="url(#waxInner)" stroke="#6F4724" stroke-width="2" opacity="0.92"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#ECCAA4" stroke-width="1" opacity="0.55"/>
+        <g filter="url(#waxRelief)" fill="#C99968" stroke="#6E4623" stroke-width="1">
+          <path d="M108,142 C102,116 95,92 84,64" fill="none" stroke="#6E4623" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M84,64 C72,52 66,44 68,38 C76,40 86,48 84,64 Z"/>
+          <path d="M92,84 C72,82 58,72 56,62 C70,62 84,70 92,84 Z"/>
+          <path d="M99,106 C76,108 60,100 56,88 C72,86 88,94 99,106 Z"/>
+          <path d="M104,126 C84,132 68,128 62,118 C76,113 92,117 104,126 Z"/>
+          <path d="M90,78 C104,64 120,58 130,62 C124,74 108,80 90,78 Z"/>
+          <path d="M97,100 C114,88 132,86 142,92 C132,102 114,105 97,100 Z"/>
+          <path d="M103,122 C118,114 134,114 142,120 C132,128 116,128 103,122 Z"/>
+          <path d="M95,92 C110,78 122,74 132,74" fill="none" stroke="#6E4623" stroke-width="1.3"/>
+          <circle cx="134" cy="74" r="3.2"/><circle cx="126" cy="69" r="2.6"/>
+          <path d="M101,114 C116,104 128,102 138,104" fill="none" stroke="#6E4623" stroke-width="1.3"/>
+          <circle cx="140" cy="104" r="3.2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="seal-caption">нажмите, чтобы открыть</div>
+  </div>
+</div>
+
+<audio id="bg-music" loop preload="auto" data-ydisk="https://disk.yandex.ru/d/Ah5207sAA00yrg"></audio>
+<button id="music-btn" title="Включить / выключить музыку">&#9834;</button>
+
+<header class="top-nav">
+  <nav class="top-nav-inner" aria-label="Навигация по приглашению">
+    <a href="#date">Дата</a>
+    <a href="#places">Место</a>
+    <a href="#program">Программа</a>
+    <a href="#details">Детали</a>
+    <a href="#rsvp">Анкета</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<div class="band-wine">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#FAF6F0" stroke-width="1.35" stroke-linecap="round" opacity="0.32">
+    <path d="M-20,75 C85,105 205,130 270,95 C315,70 295,20 240,32 C180,45 190,130 125,175 C70,212 18,220 -20,230"/>
+    <path d="M1220,320 C1115,345 1025,395 1015,455 C1008,505 1080,525 1100,480 C1120,435 1040,390 955,425 C880,455 915,530 1010,545 C1090,558 1160,585 1220,615"/>
+  </g>
+</svg>
+
+  <section id="hero">
+    <div class="hero-center-names">
+      <h1 class="hero-names">ГЕОРГИЙ<span class="hero-amp">&amp;</span>ДАРЬЯ</h1>
+    </div>
+    <div class="hero-bottom-date">03 • 09 • 2027</div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--wine);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#FAF6F0" d="M-20,18 Q180,10 360,19 T720,16 T1080,20 T1460,15 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-milk">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#681423" stroke-width="1.45" stroke-linecap="round" opacity="0.58">
+    <path d="M-20,65 C80,95 210,125 275,90 C320,65 300,15 245,28 C185,42 195,125 130,170 C75,208 20,215 -20,225"/>
+    <path d="M1220,310 C1120,335 1030,385 1020,445 C1012,495 1085,515 1105,470 C1125,425 1045,380 960,415 C885,445 920,520 1015,535 C1095,548 1165,575 1220,605"/>
+  </g>
+</svg>
+
+  <section id="welcome" class="section-inner">
+    <div class="welcome-layout">
+      <div class="welcome-text">
+        <h2 class="dual-title" style="text-align:inherit;">
+          <span class="script-top" id="guest-script">Дорогие</span>
+          <span class="caps-bottom" id="guest-caps">РОДНЫЕ И БЛИЗКИЕ!</span>
+        </h2>
+        <p id="welcome-p1">Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!</p>
+        <p id="welcome-p2">Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близких и дорогих нам людей.</p>
+      </div>
+      <div class="photo-slot"><img data-ydisk="https://disk.yandex.ru/i/YUc0x2LMl8USHw" alt="Георгий и Дарья"></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--milk);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#470A13" d="M-20,16 Q210,22 420,15 T840,19 T1220,14 T1460,18 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-wine">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#FAF6F0" stroke-width="1.35" stroke-linecap="round" opacity="0.32">
+    <path d="M-20,75 C85,105 205,130 270,95 C315,70 295,20 240,32 C180,45 190,130 125,175 C70,212 18,220 -20,230"/>
+    <path d="M1220,320 C1115,345 1025,395 1015,455 C1008,505 1080,525 1100,480 C1120,435 1040,390 955,425 C880,455 915,530 1010,545 C1090,558 1160,585 1220,615"/>
+  </g>
+</svg>
+
+  <section id="date" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Дата</span><span class="caps-bottom">ПРОВЕДЕНИЯ СВАДЬБЫ</span></h2>
+    <div class="date-ribbon-wrap"><div class="date-ribbon-text">3 СЕНТЯБРЯ 2027</div></div>
+    <div class="cal-grid-clean">
+      <div class="cal-day-name">Пн</div><div class="cal-day-name">Вт</div><div class="cal-day-name">Ср</div><div class="cal-day-name">Чт</div><div class="cal-day-name">Пт</div><div class="cal-day-name">Сб</div><div class="cal-day-name">Вс</div>
+      <div></div><div></div>
+      <div class="cal-num">1</div><div class="cal-num">2</div><div class="cal-num cal-paper-mark">3</div><div class="cal-num">4</div><div class="cal-num">5</div>
+      <div class="cal-num">6</div><div class="cal-num">7</div><div class="cal-num">8</div><div class="cal-num">9</div><div class="cal-num">10</div><div class="cal-num">11</div><div class="cal-num">12</div>
+      <div class="cal-num">13</div><div class="cal-num">14</div><div class="cal-num">15</div><div class="cal-num">16</div><div class="cal-num">17</div><div class="cal-num">18</div><div class="cal-num">19</div>
+      <div class="cal-num">20</div><div class="cal-num">21</div><div class="cal-num">22</div><div class="cal-num">23</div><div class="cal-num">24</div><div class="cal-num">25</div><div class="cal-num">26</div>
+      <div class="cal-num">27</div><div class="cal-num">28</div><div class="cal-num">29</div><div class="cal-num">30</div>
+    </div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--wine);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#FAF6F0" d="M-20,19 Q190,12 380,18 T760,14 T1140,19 T1460,15 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-milk">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#681423" stroke-width="1.45" stroke-linecap="round" opacity="0.58">
+    <path d="M-20,65 C80,95 210,125 275,90 C320,65 300,15 245,28 C185,42 195,125 130,170 C75,208 20,215 -20,225"/>
+    <path d="M1220,310 C1120,335 1030,385 1020,445 C1012,495 1085,515 1105,470 C1125,425 1045,380 960,415 C885,445 920,520 1015,535 C1095,548 1165,575 1220,605"/>
+  </g>
+</svg>
+
+  <section id="places" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Место</span><span class="caps-bottom">ПРОВЕДЕНИЯ</span></h2>
+    <div class="places-grid">
+      <div class="place-card">
+        <div><h3>Таганский дворец бракосочетания</h3><p>Москва, Таганская ул., 44</p><div class="photo-slot"><img data-ydisk="https://disk.yandex.ru/i/8hxd9LgUyfcV9g" alt="Таганский дворец бракосочетания"></div></div>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва, Таганская ул., 44" target="_blank">Как добраться</a>
+      </div>
+      <div class="place-card">
+        <div><h3>Загородный клуб «Александръ»</h3><p>Москва, район Внуково, Лесная улица, 1</p><div class="photo-slot"><img data-ydisk="https://disk.yandex.ru/i/HDpDPVup_JfLkg" alt="Загородный клуб Александръ"></div></div>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва, район Внуково, Лесная улица, 1" target="_blank">Как добраться</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--milk);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#470A13" d="M-20,15 Q220,21 440,14 T880,19 T1240,15 T1460,18 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-wine">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#FAF6F0" stroke-width="1.35" stroke-linecap="round" opacity="0.32">
+    <path d="M-20,75 C85,105 205,130 270,95 C315,70 295,20 240,32 C180,45 190,130 125,175 C70,212 18,220 -20,230"/>
+    <path d="M1220,320 C1115,345 1025,395 1015,455 C1008,505 1080,525 1100,480 C1120,435 1040,390 955,425 C880,455 915,530 1010,545 C1090,558 1160,585 1220,615"/>
+  </g>
+</svg>
+
+  <section id="program" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Программа</span><span class="caps-bottom">СВАДЕБНОГО ДНЯ</span></h2>
+    <div class="timeline" id="timeline-container">
+      <div class="timeline-track"></div>
+      <div class="timeline-progress" id="timeline-progress"></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:20</div><div class="tl-desc">Сбор гостей (Таганский ЗАГС)</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:45</div><div class="tl-desc">Церемония</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">15:00</div><div class="tl-desc">Фуршет (клуб «Александръ»)</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">16:00</div><div class="tl-desc">Банкет</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">22:00</div><div class="tl-desc">Завершение вечера</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--wine);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#FAF6F0" d="M-20,17 Q175,11 350,18 T700,14 T1050,19 T1460,15 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-milk">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#681423" stroke-width="1.45" stroke-linecap="round" opacity="0.58">
+    <path d="M-20,65 C80,95 210,125 275,90 C320,65 300,15 245,28 C185,42 195,125 130,170 C75,208 20,215 -20,225"/>
+    <path d="M1220,310 C1120,335 1030,385 1020,445 C1012,495 1085,515 1105,470 C1125,425 1045,380 960,415 C885,445 920,520 1015,535 C1095,548 1165,575 1220,605"/>
+  </g>
+</svg>
+
+  <section id="details" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Важные</span><span class="caps-bottom">ДЕТАЛИ</span></h2>
+    <div class="details-list">
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21V12h6v9"/></svg>
+        <p>Для нашего праздника мы выбрали шатёр, но к вечеру бывает прохладно. Пожалуйста, прихватите лёгкую накидку или палантин — чтобы вам было комфортно и вы могли наслаждаться каждым мгновением.</p>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="6" width="18" height="11" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 11h18"/></svg>
+        <p>Чтобы дорога не доставляла хлопот, мы организуем трансфер: автобус отправится от ЗАГСа и довезёт прямо до площадки.</p>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+        <p style="margin-bottom:18px;">Фотографии с нашей свадьбы можно будет посмотреть в общем альбоме</p>
+        <a class="btn" href="https://disk.yandex.ru/d/PLx7JbboeV8e2Q" target="_blank">Смотреть фото</a>
+      </div>
+      <div class="photo-slot" style="height:400px;margin-top:8px;"><img data-ydisk="https://disk.yandex.ru/i/5lvp5QeYAUplyg" alt="Георгий и Дарья"></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--milk);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#470A13" d="M-20,18 Q200,12 400,19 T800,15 T1200,20 T1460,15 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-wine">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#FAF6F0" stroke-width="1.35" stroke-linecap="round" opacity="0.32">
+    <path d="M-20,75 C85,105 205,130 270,95 C315,70 295,20 240,32 C180,45 190,130 125,175 C70,212 18,220 -20,230"/>
+    <path d="M1220,320 C1115,345 1025,395 1015,455 C1008,505 1080,525 1100,480 C1120,435 1040,390 955,425 C880,455 915,530 1010,545 C1090,558 1160,585 1220,615"/>
+  </g>
+</svg>
+
+  <section id="rsvp" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Анкета</span><span class="caps-bottom">ГОСТЯ</span></h2>
+    <p style="margin-bottom:26px;color:rgba(250,246,240,0.9);">Будем счастливы видеть именно вас!<br>Пожалуйста, подтвердите присутствие <strong>до 1 февраля 2027 г.</strong></p>
+    <form class="rsvp-form" id="rsvp-form">
+      <input type="text" class="rsvp-input" id="guest-name-input" placeholder="Ваше Имя и Фамилия" required>
+
+      <p class="rsvp-question">Сможете ли Вы присутствовать на нашей свадьбе?</p>
+      <div class="radio-group" data-target="guest-answer">
+        <div class="radio-btn" data-val="Да">Да</div>
+        <div class="radio-btn" data-val="Нет">Нет</div>
+      </div>
+      <input type="hidden" id="guest-answer" required>
+
+      <p class="rsvp-question">Будете ли Вы присутствовать на церемонии в ЗАГСе?</p>
+      <div class="radio-group" data-target="guest-zags-answer">
+        <div class="radio-btn" data-val="Да">Да</div>
+        <div class="radio-btn" data-val="Нет">Нет</div>
+      </div>
+      <input type="hidden" id="guest-zags-answer" required>
+
+      <button type="submit" class="btn" id="rsvp-submit-btn" style="width:100%;">Отправить</button>
+      <p id="rsvp-status" style="margin-top:14px;font-size:13px;color:var(--olive);"></p>
+    </form>
+  </section>
+</div>
+
+<div class="paper-tear" style="background:var(--wine);"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path filter="url(#realistic-paper-tear)" fill="#FAF6F0" d="M-20,16 Q185,22 370,15 T740,19 T1110,14 T1460,18 L1460,48 L-20,48 Z"/></svg></div>
+
+<div class="band-milk">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#681423" stroke-width="1.45" stroke-linecap="round" opacity="0.58">
+    <path d="M-20,65 C80,95 210,125 275,90 C320,65 300,15 245,28 C185,42 195,125 130,170 C75,208 20,215 -20,225"/>
+    <path d="M1220,310 C1120,335 1030,385 1020,445 C1012,495 1085,515 1105,470 C1125,425 1045,380 960,415 C885,445 920,520 1015,535 C1095,548 1165,575 1220,605"/>
+  </g>
+</svg>
+
+  <section id="contacts" class="section-inner">
+    <h2 class="dual-title"><span class="script-top">Наши</span><span class="caps-bottom">КОНТАКТЫ</span></h2>
+    <p style="margin-bottom:30px;">Мы всегда на связи:</p>
+    <div class="contacts-grid">
+      <div class="contact-person">
+        <div class="avatar-slot"><img data-ydisk="https://disk.yandex.ru/i/1lCyNtONAuTSHQ" alt="Дарья"></div>
+        <div class="contact-role">Дарья (невеста)</div>
+        <a class="contact-phone" href="tel:+79154170725">+7 (915) 417-07-25</a>
+        <div class="social-links">
+          <a class="social-btn" href="https://t.me/dobrydaria" target="_blank" title="Telegram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
+          <a class="social-btn" href="https://wa.me/79154170725" target="_blank" title="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a class="social-btn" href="https://vk.ru/dobrydaria" target="_blank" title="ВКонтакте">VK</a>
+        </div>
+      </div>
+      <div class="contact-person">
+        <div class="avatar-slot"><img data-ydisk="https://disk.yandex.ru/i/d7Q_ZXKQJjKG8A" alt="Георгий"></div>
+        <div class="contact-role">Георгий (жених)</div>
+        <a class="contact-phone" href="tel:+79775734629">+7 (977) 573-46-29</a>
+        <div class="social-links">
+          <a class="social-btn" href="https://t.me/Georg_247_Vasilev" target="_blank" title="Telegram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
+          <a class="social-btn" href="https://wa.me/79775734629" target="_blank" title="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          <a class="social-btn" href="https://vk.ru/georg_vasilev" target="_blank" title="ВКонтакте">VK</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band-milk" style="border-top:1px solid rgba(71,10,19,0.1);">
+  
+<svg class="threads-bg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+  <g fill="none" stroke="#681423" stroke-width="1.45" stroke-linecap="round" opacity="0.58">
+    <path d="M-20,65 C80,95 210,125 275,90 C320,65 300,15 245,28 C185,42 195,125 130,170 C75,208 20,215 -20,225"/>
+    <path d="M1220,310 C1120,335 1030,385 1020,445 C1012,495 1085,515 1105,470 C1125,425 1045,380 960,415 C885,445 920,520 1015,535 C1095,548 1165,575 1220,605"/>
+  </g>
+</svg>
+
+  <section id="final" class="section-inner">
+    <div style="font-family:'Great Vibes',cursive;font-size:clamp(58px,11vw,88px);color:var(--wine);line-height:1.02;">Совсем скоро</div>
+    <div class="countdown-clean">
+      <div class="cd-unit"><div class="cd-num-serif" id="cd-days">00</div><div class="cd-lbl-clean">дней</div></div>
+      <div class="cd-unit"><div class="cd-num-serif" id="cd-hours">00</div><div class="cd-lbl-clean">часов</div></div>
+      <div class="cd-unit"><div class="cd-num-serif" id="cd-mins">00</div><div class="cd-lbl-clean">минут</div></div>
+      <div class="cd-unit"><div class="cd-num-serif" id="cd-secs">00</div><div class="cd-lbl-clean">секунд</div></div>
+    </div>
+    <div class="dual-title" style="margin-bottom:32px;">
+      <span class="caps-bottom" style="font-size:clamp(26px,5vw,42px);">ДО ДНЯ</span>
+      <span class="script-top" style="margin-top:2px;">Нашей свадьбы</span>
+    </div>
+    <div class="photo-slot" style="max-width:520px;height:400px;margin:0 auto 28px;"><img data-ydisk="https://disk.yandex.ru/i/wPys-VlClOojQw" alt="Георгий и Дарья"></div>
+    <p style="font-family:'Great Vibes',cursive;font-size:clamp(42px,8vw,64px);color:var(--wine);line-height:1.1;">С любовью и до скорой встречи!</p>
+  </section>
+</div>
+
+<script>
+const YANDEX_FORM_URL = 'https://forms.yandex.ru/u/6b2b44e697a3777caa1ea4b7/';
+
+async function loadYandexMedia() {
+  const mediaEls = document.querySelectorAll('[data-ydisk]');
+  for (const el of mediaEls) {
+    const publicUrl = el.dataset.ydisk;
+    if (!publicUrl) continue;
+    try {
+      const res = await fetch(`https://cloud-api.yandex.net/v1/disk/public/resources?public_key=${encodeURIComponent(publicUrl)}`);
+      const data = await res.json();
+      if (el.tagName === 'AUDIO') {
+        if (data.file) { el.src = data.file; el.load(); }
+      } else if (el.tagName === 'IMG') {
+        let imgSrc = data.file;
+        if (data.sizes && data.sizes.length) {
+          const xxl = data.sizes.find(s => s.name === 'XXL') || data.sizes.find(s => s.name === 'XL') || data.sizes[0];
+          if (xxl && xxl.url) imgSrc = xxl.url;
+        } else if (data.preview) {
+          imgSrc = data.preview;
+        }
+        if (imgSrc) el.src = imgSrc;
+      }
+    } catch (e) {}
+  }
+}
+loadYandexMedia();
+
+const params = new URLSearchParams(window.location.search);
+const guestParam = params.get('guest');
+const genderParam = (params.get('g') || '').toLowerCase();
+const toneParam = (params.get('t') || '').toLowerCase();
+
+if (guestParam) {
+  const cleanName = guestParam.trim();
+  const isPlural = genderParam === 'p' || cleanName.includes(' и ') || cleanName.includes(',');
+
+  let isFemale = false;
+  if (!isPlural) {
+    if (genderParam === 'f') isFemale = true;
+    else if (genderParam === 'm') isFemale = false;
+    else {
+      const firstWord = cleanName.split(/\s+/)[0].toLowerCase();
+      const maleExceptions = ['никита','илья','лука','кузьма','фома','савва','ваня','саша','женя','валя','дима','коля','петя','вася','серёжа','сережа','лёша','леша','миша','гриша','гоша','гена','юра','толя','боря','витя','костя','роман','рома','стёпа','степа','тима','даня','сеня','киря','паша','слава','влад'];
+      if (!maleExceptions.includes(firstWord) && (firstWord.endsWith('а') || firstWord.endsWith('я'))) {
+        isFemale = true;
+      }
+    }
+  }
+
+  let salutation = 'Дорогие';
+  if (!isPlural) salutation = isFemale ? 'Дорогая' : 'Дорогой';
+
+  document.getElementById('guest-script').textContent = salutation;
+  document.getElementById('guest-caps').textContent = cleanName.toUpperCase() + '!';
+  document.getElementById('guest-name-input').value = cleanName;
+
+  const p1 = document.getElementById('welcome-p1');
+  const p2 = document.getElementById('welcome-p2');
+
+  if (toneParam === 'vy') {
+    p1.textContent = 'Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!';
+    if (isPlural) {
+      p2.innerHTML = 'Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близких и дорогих нам людей.';
+    } else {
+      p2.innerHTML = 'Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близкого и дорогого нам человека.';
+    }
+  } else if (isPlural) {
+    p1.textContent = 'Приглашаем вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!';
+    p2.innerHTML = 'Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без вас, близких и дорогих нам людей.';
+  } else {
+    p1.textContent = 'Приглашаем тебя разделить с нами радость особенного для нас события и стать частью нашей семейной истории!';
+    p2.innerHTML = 'Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без тебя, близкого и дорогого нам человека.';
+  }
+}
+
+const overlay = document.getElementById('envelope-overlay');
+const openBtn = document.getElementById('open-envelope-btn');
+const music = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+
+openBtn.addEventListener('click', () => {
+  overlay.classList.add('opening');
+  music.play().then(() => musicBtn.classList.add('playing')).catch(() => {});
+  setTimeout(() => {
+    overlay.classList.add('opened');
+    document.body.classList.remove('locked');
+  }, 1150);
+});
+
+musicBtn.addEventListener('click', () => {
+  if (music.paused) { music.play(); musicBtn.classList.add('playing'); }
+  else { music.pause(); musicBtn.classList.remove('playing'); }
+});
+
+const sections = document.querySelectorAll('.section-inner');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+sections.forEach(s => observer.observe(s));
+
+window.addEventListener('scroll', () => {
+  const tl = document.getElementById('timeline-container');
+  const prog = document.getElementById('timeline-progress');
+  const rect = tl.getBoundingClientRect();
+  const windowH = window.innerHeight;
+  let percent = ((windowH * 0.65 - rect.top) / rect.height) * 100;
+  percent = Math.max(0, Math.min(100, percent));
+  prog.style.height = percent + '%';
+  document.querySelectorAll('.tl-item').forEach((item, idx, arr) => {
+    if (percent >= (idx / (arr.length - 1)) * 95) item.classList.add('active');
+    else item.classList.remove('active');
+  });
+});
+
+document.querySelectorAll('.radio-group').forEach(group => {
+  const targetInput = document.getElementById(group.dataset.target);
+  group.querySelectorAll('.radio-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('.radio-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      targetInput.value = btn.dataset.val;
+    });
+  });
+});
+
+document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('guest-name-input').value.trim();
+  const ans = document.getElementById('guest-answer').value;
+  const zagsAns = document.getElementById('guest-zags-answer').value;
+  const statusEl = document.getElementById('rsvp-status');
+
+  if (!ans || !zagsAns) {
+    alert('Пожалуйста, ответьте на оба вопроса («Да» или «Нет»).');
+    return;
+  }
+
+  const formUrl = new URL(YANDEX_FORM_URL);
+  formUrl.searchParams.set('name', name);
+  formUrl.searchParams.set('wedding', ans);
+  formUrl.searchParams.set('zags', zagsAns);
+
+  window.open(formUrl.toString(), '_blank');
+  statusEl.style.color = 'var(--olive)';
+  statusEl.textContent = `Спасибо, ${name}! Пожалуйста, нажмите «Отправить» в открывшемся окне подтверждения Яндекс.Формы.`;
+});
+
+const targetDate = new Date('2027-09-03T12:20:00+03:00').getTime();
+setInterval(() => {
+  const diff = Math.max(0, targetDate - Date.now());
+  document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+}, 1000);
+</script>
+</body>
+</html>
