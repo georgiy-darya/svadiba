@@ -14,128 +14,30 @@ html{scroll-behavior:smooth;}
 body{background:var(--milk);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 body.locked{overflow:hidden;height:100vh;}
 
-/* ОБЛОЖКА: МОЛОЧНЫЙ ФОН + ЗЕЛЕНЫЙ КОНВЕРТ + ВЫЕЗЖАЮЩАЯ КАРТОЧКА */
-#envelope-overlay{
-  position:fixed;inset:0;z-index:9999;
-  background:radial-gradient(circle at center, #FDFBF7 0%, #EFE6D8 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:20px;
-  transition:opacity 0.9s ease,visibility 0.9s ease;
-}
+/* ОБЛОЖКА */
+#envelope-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at center,#FDFBF7 0%,#EFE6D8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;transition:opacity 0.9s ease,visibility 0.9s ease;}
 #envelope-overlay.opened{opacity:0;visibility:hidden;pointer-events:none;}
-
-.cover-script{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(40px,9.5vw,60px);
-  color:var(--olive);
-  margin-bottom:24px;
-  line-height:1.1;
-  text-align:center;
-  transition:opacity 0.5s ease, transform 0.6s ease;
-}
+.cover-script{font-family:'Great Vibes',cursive;font-size:clamp(40px,9.5vw,60px);color:var(--olive);margin-bottom:24px;line-height:1.1;text-align:center;transition:opacity 0.5s ease,transform 0.6s ease;}
 #envelope-overlay.opening .cover-script{opacity:0;transform:translateY(-18px);}
-
-.envelope-wrap{
-  position:relative;
-  width:min(92vw, 440px);
-  height:min(64vw, 300px);
-  background:linear-gradient(155deg, #6A7761 0%, #4D5946 100%);
-  border-radius:8px;
-  box-shadow:0 24px 55px rgba(42,35,28,0.28), inset 0 0 30px rgba(0,0,0,0.2);
-  perspective:1000px;
-  transition:transform 0.9s ease;
-}
+.envelope-wrap{position:relative;width:min(92vw,440px);height:min(64vw,300px);background:linear-gradient(155deg,#6A7761 0%,#4D5946 100%);border-radius:8px;box-shadow:0 24px 55px rgba(42,35,28,0.28),inset 0 0 30px rgba(0,0,0,0.2);perspective:1000px;transition:transform 0.9s ease;}
 #envelope-overlay.opening .envelope-wrap{transform:translateY(38px);}
-
 .env-body{position:absolute;inset:0;border-radius:8px;overflow:hidden;z-index:1;}
 .env-emboss-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-
-.env-letter{
-  position:absolute;
-  left:6%;right:6%;
-  bottom:8%;height:84%;
-  background:var(--milk);
-  border:1px solid rgba(200,166,106,0.55);
-  border-radius:6px;
-  box-shadow:0 -4px 18px rgba(0,0,0,0.16);
-  z-index:2;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  padding:22px 16px 14px;
-  text-align:center;
-  transform:translateY(0);
-  transition:transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, box-shadow 0.95s ease 0.35s;
-}
-.env-letter::after{
-  content:"";position:absolute;inset:7px;
-  border:1px solid rgba(74,13,23,0.16);
-  border-radius:4px;pointer-events:none;
-}
-#envelope-overlay.opening .env-letter{
-  transform:translateY(-54%);
-  box-shadow:0 16px 36px rgba(42,35,28,0.28);
-}
-.letter-names{
-  font-family:'Cormorant Infant',serif;
-  font-size:clamp(22px,5.5vw,30px);
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--wine);
-  line-height:1.15;
-}
-.letter-amp{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(22px,5vw,28px);
-  color:var(--olive);
-  text-transform:none;
-  display:block;
-  margin:2px 0;
-}
-.letter-date{
-  margin-top:8px;
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(20px,4.5vw,26px);
-  color:var(--wine-mid);
-  letter-spacing:1.5px;
-}
-
-.env-pocket{
-  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
-}
-
-.env-flap{
-  position:absolute;top:0;left:0;width:100%;height:58%;
-  transform-origin:top center;
-  transition:transform 0.75s cubic-bezier(0.4,0,0.2,1);
-  z-index:4;
-  filter:drop-shadow(0 6px 12px rgba(0,0,0,0.28));
-}
+.env-letter{position:absolute;left:6%;right:6%;bottom:8%;height:84%;background:var(--milk);border:1px solid rgba(200,166,106,0.55);border-radius:6px;box-shadow:0 -4px 18px rgba(0,0,0,0.16);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:22px 16px 14px;text-align:center;transform:translateY(0);transition:transform 0.95s cubic-bezier(0.22,1,0.36,1) 0.35s,box-shadow 0.95s ease 0.35s;}
+.env-letter::after{content:"";position:absolute;inset:7px;border:1px solid rgba(74,13,23,0.16);border-radius:4px;pointer-events:none;}
+#envelope-overlay.opening .env-letter{transform:translateY(-54%);box-shadow:0 16px 36px rgba(42,35,28,0.28);}
+.letter-names{font-family:'Cormorant Infant',serif;font-size:clamp(22px,5.5vw,30px);letter-spacing:3px;text-transform:uppercase;color:var(--wine);line-height:1.15;}
+.letter-amp{font-family:'Great Vibes',cursive;font-size:clamp(22px,5vw,28px);color:var(--olive);text-transform:none;display:block;margin:2px 0;}
+.letter-date{margin-top:8px;font-family:'Great Vibes',cursive;font-size:clamp(20px,4.5vw,26px);color:var(--wine-mid);letter-spacing:1.5px;}
+.env-pocket{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:58%;transform-origin:top center;transition:transform 0.75s cubic-bezier(0.4,0,0.2,1);z-index:4;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.28));}
 #envelope-overlay.opening .env-flap{transform:rotateX(180deg);z-index:1;}
-
-.wax-btn{
-  position:absolute;top:56%;left:50%;
-  transform:translate(-50%,-50%);
-  z-index:5;
-  background:none;border:none;cursor:pointer;
-  width:clamp(68px, 18vw, 82px);
-  height:clamp(68px, 18vw, 82px);
-  display:flex;align-items:center;justify-content:center;
-  transition:transform 0.3s ease, opacity 0.35s ease;
-  animation:waxPulse 2.4s infinite;
-}
+.wax-btn{position:absolute;top:56%;left:50%;transform:translate(-50%,-50%);z-index:5;background:none;border:none;cursor:pointer;width:clamp(68px,18vw,82px);height:clamp(68px,18vw,82px);display:flex;align-items:center;justify-content:center;transition:transform 0.3s ease,opacity 0.35s ease;animation:waxPulse 2.4s infinite;}
 .wax-btn svg{width:100%;height:100%;display:block;}
 .wax-btn:hover{transform:translate(-50%,-50%) scale(1.08);}
 #envelope-overlay.opening .wax-btn{opacity:0;pointer-events:none;}
-@keyframes waxPulse{
-  0%,100%{filter:drop-shadow(0 6px 14px rgba(0,0,0,0.42));}
-  50%{filter:drop-shadow(0 10px 20px rgba(200,166,106,0.68));}
-}
-
-.cover-hint{
-  margin-top:20px;
-  font-size:12px;letter-spacing:2.5px;text-transform:lowercase;
-  color:#8C867E;font-weight:400;
-  transition:opacity 0.35s ease;
-}
+@keyframes waxPulse{0%,100%{filter:drop-shadow(0 6px 14px rgba(0,0,0,0.42));}50%{filter:drop-shadow(0 10px 20px rgba(200,166,106,0.68));}}
+.cover-hint{margin-top:20px;font-size:12px;letter-spacing:2.5px;text-transform:lowercase;color:#8C867E;font-weight:400;transition:opacity 0.35s ease;}
 #envelope-overlay.opening .cover-hint{opacity:0;}
 
 /* НАВИГАЦИЯ И МУЗЫКА */
@@ -150,9 +52,18 @@ body.locked{overflow:hidden;height:100vh;}
 .band-wine{background:var(--wine);color:var(--milk);position:relative;overflow:hidden;}
 .band-milk{background:var(--milk);color:var(--text);position:relative;overflow:hidden;}
 .threads-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
-.section-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:72px 22px;text-align:center;}
-.wave-divider{display:block;width:100%;height:38px;overflow:hidden;line-height:0;margin-top:-1px;margin-bottom:-1px;}
+.section-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:74px 22px;text-align:center;}
+.wave-divider{display:block;width:100%;height:42px;overflow:hidden;line-height:0;margin-top:-1px;margin-bottom:-1px;}
 .wave-divider svg{width:100%;height:100%;display:block;}
+
+/* АНИМАЦИЯ ВЫПЛЫВАНИЯ ПРИ ПРОКРУТКЕ */
+.reveal-title .script-top{opacity:0;transform:translateY(22px) scale(0.96);transition:opacity 0.85s cubic-bezier(0.22,1,0.36,1),transform 0.85s cubic-bezier(0.22,1,0.36,1);}
+.reveal-title .caps-bottom{opacity:0;transform:translateY(26px);letter-spacing:7px;transition:opacity 0.9s cubic-bezier(0.22,1,0.36,1) 0.14s,transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.14s,letter-spacing 1s cubic-bezier(0.22,1,0.36,1) 0.14s;}
+.reveal-title.in-view .script-top{opacity:1;transform:translateY(0) scale(1);}
+.reveal-title.in-view .caps-bottom{opacity:1;transform:translateY(0);letter-spacing:4px;}
+
+.reveal-up{opacity:0;transform:translateY(28px);transition:opacity 0.85s cubic-bezier(0.22,1,0.36,1) 0.15s,transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.15s;}
+.reveal-up.in-view{opacity:1;transform:translateY(0);}
 
 .dual-title{margin-bottom:28px;line-height:1;}
 .script-top{display:block;font-family:'Great Vibes',cursive;font-size:clamp(44px,9vw,66px);font-weight:400;margin-bottom:-10px;}
@@ -163,9 +74,11 @@ body.locked{overflow:hidden;height:100vh;}
 .band-wine .caps-bottom{color:var(--milk);}
 
 #hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:70px;}
-.hero-names{font-family:'Cormorant Infant',serif;font-size:clamp(46px,11.5vw,92px);font-weight:400;letter-spacing:3px;line-height:1.05;text-transform:uppercase;color:var(--milk);width:100%;}
+.hero-names{font-family:'Cormorant Infant',serif;font-size:clamp(46px,11.5vw,92px);font-weight:400;letter-spacing:3px;line-height:1.05;text-transform:uppercase;color:var(--milk);width:100%;opacity:0;transform:translateY(26px);transition:opacity 1s ease 0.2s,transform 1s ease 0.2s;}
+.hero-names.in-view{opacity:1;transform:translateY(0);}
 .hero-amp{display:block;font-family:'Great Vibes',cursive;font-size:clamp(44px,9vw,72px);color:var(--gold);text-transform:none;margin:4px 0;}
-.hero-date{margin-top:28px;font-family:'Great Vibes',cursive;font-size:clamp(34px,7vw,50px);color:var(--milk);letter-spacing:2px;}
+.hero-date{margin-top:28px;font-family:'Great Vibes',cursive;font-size:clamp(34px,7vw,50px);color:var(--milk);letter-spacing:2px;opacity:0;transform:translateY(20px);transition:opacity 1s ease 0.45s,transform 1s ease 0.45s;}
+.hero-date.in-view{opacity:1;transform:translateY(0);}
 
 .photo-frame{width:100%;max-width:480px;margin:26px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 12px 32px rgba(74,13,23,0.14);border:1px solid rgba(74,13,23,0.12);background:var(--milk-card);}
 .photo-frame img{width:100%;height:auto;display:block;object-fit:cover;}
@@ -355,8 +268,8 @@ body.locked{overflow:hidden;height:100vh;}
 
 <div class="band-wine">
   <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
-    <path d="M-40,120 C120,40 240,220 140,260 C60,290 120,90 320,140 C520,190 660,40 840,110" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
-    <path d="M-30,480 C160,550 380,410 560,490 C680,540 620,390 710,420 C780,445 760,540 850,500" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
+    <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
+    <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
   </svg>
   <section id="hero" class="section-inner">
     <h1 class="hero-names">Георгий<span class="hero-amp">&</span>Дарья</h1>
@@ -365,68 +278,77 @@ body.locked{overflow:hidden;height:100vh;}
 </div>
 
 <div class="wave-divider" style="background:#FAF6F0;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#4A0D17" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#4A0D17"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#4A0D17" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#4A0D17"/>
   </svg>
 </div>
 
 <div class="band-milk">
   <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
-    <path d="M-30,90 C140,20 260,180 150,220 C70,250 140,60 350,110 C550,160 680,30 840,90" fill="none" stroke="rgba(74,13,23,0.13)" stroke-width="1.2"/>
-    <path d="M-20,510 C180,570 400,430 580,500 C690,545 630,400 720,430 C790,455 770,550 850,510" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
+    <path d="M-30,85 C145,15 265,175 155,215 C75,245 145,55 355,105 C555,155 685,25 840,85" fill="none" stroke="rgba(74,13,23,0.13)" stroke-width="1.2"/>
+    <path d="M-20,515 C180,575 400,435 580,505 C690,550 630,405 720,435 C790,460 770,555 850,515" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
   </svg>
   <section id="welcome" class="section-inner">
-    <h2 class="dual-title"><span class="script-top" id="guest-salutation">Дорогие</span><span class="caps-bottom" id="guest-names">РОДНЫЕ И БЛИЗКИЕ!</span></h2>
-    <p id="welcome-body" style="max-width:580px;margin:0 auto;font-size:15.5px;">
-      Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!<br><br>
-      Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близких и дорогих нам людей.
-    </p>
-    <div class="photo-frame"><img src="photo1.png" alt="Георгий и Дарья"></div>
+    <h2 class="dual-title reveal-title"><span class="script-top" id="guest-salutation">Дорогие</span><span class="caps-bottom" id="guest-names">РОДНЫЕ И БЛИЗКИЕ!</span></h2>
+    <div class="reveal-up">
+      <p id="welcome-body" style="max-width:580px;margin:0 auto;font-size:15.5px;">
+        Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!<br><br>
+        Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без Вас, близких и дорогих нам людей.
+      </p>
+      <div class="photo-frame"><img src="photo1.png" alt="Георгий и Дарья"></div>
+    </div>
   </section>
 </div>
 
 <div class="wave-divider" style="background:#4A0D17;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#FAF6F0" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#FAF6F0"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#FAF6F0" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#FAF6F0"/>
   </svg>
 </div>
 
 <div class="band-wine">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
+    <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="date" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Наша</span><span class="caps-bottom">ДАТА СВАДЬБЫ</span></h2>
-    <div class="date-ribbon">3 СЕНТЯБРЯ 2027</div>
-    <div class="cal-box">
-      <div class="cal-grid">
-        <div class="cal-wd">ПН</div><div class="cal-wd">ВТ</div><div class="cal-wd">СР</div><div class="cal-wd">ЧТ</div><div class="cal-wd">ПТ</div><div class="cal-wd">СБ</div><div class="cal-wd">ВС</div>
-        <div></div><div></div>
-        <div class="cal-d">1</div><div class="cal-d">2</div>
-        <div class="cal-d cal-selected">3</div>
-        <div class="cal-d">4</div><div class="cal-d">5</div>
-        <div class="cal-d">6</div><div class="cal-d">7</div><div class="cal-d">8</div><div class="cal-d">9</div><div class="cal-d">10</div><div class="cal-d">11</div><div class="cal-d">12</div>
-        <div class="cal-d">13</div><div class="cal-d">14</div><div class="cal-d">15</div><div class="cal-d">16</div><div class="cal-d">17</div><div class="cal-d">18</div><div class="cal-d">19</div>
-        <div class="cal-d">20</div><div class="cal-d">21</div><div class="cal-d">22</div><div class="cal-d">23</div><div class="cal-d">24</div><div class="cal-d">25</div><div class="cal-d">26</div>
-        <div class="cal-d">27</div><div class="cal-d">28</div><div class="cal-d">29</div><div class="cal-d">30</div>
+    <h2 class="dual-title reveal-title"><span class="script-top">Наша</span><span class="caps-bottom">ДАТА СВАДЬБЫ</span></h2>
+    <div class="reveal-up">
+      <div class="date-ribbon">3 СЕНТЯБРЯ 2027</div>
+      <div class="cal-box">
+        <div class="cal-grid">
+          <div class="cal-wd">ПН</div><div class="cal-wd">ВТ</div><div class="cal-wd">СР</div><div class="cal-wd">ЧТ</div><div class="cal-wd">ПТ</div><div class="cal-wd">СБ</div><div class="cal-wd">ВС</div>
+          <div></div><div></div>
+          <div class="cal-d">1</div><div class="cal-d">2</div>
+          <div class="cal-d cal-selected">3</div>
+          <div class="cal-d">4</div><div class="cal-d">5</div>
+          <div class="cal-d">6</div><div class="cal-d">7</div><div class="cal-d">8</div><div class="cal-d">9</div><div class="cal-d">10</div><div class="cal-d">11</div><div class="cal-d">12</div>
+          <div class="cal-d">13</div><div class="cal-d">14</div><div class="cal-d">15</div><div class="cal-d">16</div><div class="cal-d">17</div><div class="cal-d">18</div><div class="cal-d">19</div>
+          <div class="cal-d">20</div><div class="cal-d">21</div><div class="cal-d">22</div><div class="cal-d">23</div><div class="cal-d">24</div><div class="cal-d">25</div><div class="cal-d">26</div>
+          <div class="cal-d">27</div><div class="cal-d">28</div><div class="cal-d">29</div><div class="cal-d">30</div>
+        </div>
       </div>
     </div>
   </section>
 </div>
 
 <div class="wave-divider" style="background:#FAF6F0;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#4A0D17" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#4A0D17"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#4A0D17" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#4A0D17"/>
   </svg>
 </div>
 
 <div class="band-milk">
   <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
-    <path d="M-30,80 C150,20 270,170 160,210 C80,240 150,50 360,100 C560,150 690,20 840,80" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
+    <path d="M-30,85 C145,15 265,175 155,215 C75,245 145,55 355,105 C555,155 685,25 840,85" fill="none" stroke="rgba(74,13,23,0.13)" stroke-width="1.2"/>
+    <path d="M-20,515 C180,575 400,435 580,505 C690,550 630,405 720,435 C790,460 770,555 850,515" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
   </svg>
   <section id="location" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Локации</span><span class="caps-bottom">МЕСТО ПРОВЕДЕНИЯ</span></h2>
-    <div class="places-grid">
+    <h2 class="dual-title reveal-title"><span class="script-top">Локации</span><span class="caps-bottom">МЕСТО ПРОВЕДЕНИЯ</span></h2>
+    <div class="places-grid reveal-up">
       <div class="place-card">
         <div>
           <h3>Таганский дворец бракосочетания</h3>
@@ -448,16 +370,20 @@ body.locked{overflow:hidden;height:100vh;}
 </div>
 
 <div class="wave-divider" style="background:#4A0D17;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#FAF6F0" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#FAF6F0"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#FAF6F0" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#FAF6F0"/>
   </svg>
 </div>
 
 <div class="band-wine">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
+    <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="program" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Тайминг</span><span class="caps-bottom">ПРОГРАММА СВАДЬБЫ</span></h2>
-    <div class="timeline" id="tl-wrap">
+    <h2 class="dual-title reveal-title"><span class="script-top">Тайминг</span><span class="caps-bottom">ПРОГРАММА СВАДЬБЫ</span></h2>
+    <div class="timeline reveal-up" id="tl-wrap">
       <div class="tl-line-bg"></div>
       <div class="tl-line-fill" id="tl-fill"></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-time">12:20</div><div class="tl-text">Сбор гостей (Таганский ЗАГС)</div></div>
@@ -470,109 +396,127 @@ body.locked{overflow:hidden;height:100vh;}
 </div>
 
 <div class="wave-divider" style="background:#FAF6F0;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#4A0D17" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#4A0D17"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#4A0D17" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#4A0D17"/>
   </svg>
 </div>
 
 <div class="band-milk">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-30,85 C145,15 265,175 155,215 C75,245 145,55 355,105 C555,155 685,25 840,85" fill="none" stroke="rgba(74,13,23,0.13)" stroke-width="1.2"/>
+    <path d="M-20,515 C180,575 400,435 580,505 C690,550 630,405 720,435 C790,460 770,555 850,515" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="details" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Важные</span><span class="caps-bottom">ДЕТАЛИ</span></h2>
-    <div class="details-cards">
-      <div class="detail-card">
-        <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 22L24 9l16 13"/>
-          <path d="M13 18v20h22V18"/>
-          <path d="M20 38V27h8v11"/>
-        </svg>
-        <p>Для нашего праздника мы выбрали шатёр, но к вечеру бывает прохладно. Пожалуйста, прихватите лёгкую накидку или палантин — чтобы вам было комфортно и вы могли наслаждаться каждым мгновением.</p>
+    <h2 class="dual-title reveal-title"><span class="script-top">Важные</span><span class="caps-bottom">ДЕТАЛИ</span></h2>
+    <div class="reveal-up">
+      <div class="details-cards">
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 22L24 9l16 13"/>
+            <path d="M13 18v20h22V18"/>
+            <path d="M20 38V27h8v11"/>
+          </svg>
+          <p>Для нашего праздника мы выбрали шатёр, но к вечеру бывает прохладно. Пожалуйста, прихватите лёгкую накидку или палантин — чтобы вам было комфортно и вы могли наслаждаться каждым мгновением.</p>
+        </div>
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="13" width="34" height="19" rx="4"/>
+            <path d="M7 22h34M16 13v9M25 13v9M33 13v9"/>
+            <circle cx="15" cy="34" r="3.5" fill="#fff"/>
+            <circle cx="33" cy="34" r="3.5" fill="#fff"/>
+          </svg>
+          <p>Чтобы дорога не доставляла хлопот, мы организуем трансфер: автобус отправится от ЗАГСа и довезёт прямо до площадки.</p>
+        </div>
+        <div class="detail-card">
+          <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="14" width="34" height="22" rx="4"/>
+            <path d="M16 14l2.5-4h11L32 14"/>
+            <circle cx="24" cy="25" r="5.5"/>
+            <circle cx="35" cy="19" r="1" fill="currentColor"/>
+          </svg>
+          <p style="margin-bottom:16px;">Фотографии с нашей свадьбы можно будет посмотреть в общем альбоме</p>
+          <a class="btn-wine" target="_blank" href="https://disk.yandex.ru/d/PLx7JbboeV8e2Q">Смотреть фото</a>
+        </div>
       </div>
-      <div class="detail-card">
-        <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="13" width="34" height="19" rx="4"/>
-          <path d="M7 22h34M16 13v9M25 13v9M33 13v9"/>
-          <circle cx="15" cy="34" r="3.5" fill="#fff"/>
-          <circle cx="33" cy="34" r="3.5" fill="#fff"/>
-        </svg>
-        <p>Чтобы дорога не доставляла хлопот, мы организуем трансфер: автобус отправится от ЗАГСа и довезёт прямо до площадки.</p>
-      </div>
-      <div class="detail-card">
-        <svg class="detail-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="14" width="34" height="22" rx="4"/>
-          <path d="M16 14l2.5-4h11L32 14"/>
-          <circle cx="24" cy="25" r="5.5"/>
-          <circle cx="35" cy="19" r="1" fill="currentColor"/>
-        </svg>
-        <p style="margin-bottom:16px;">Фотографии с нашей свадьбы можно будет посмотреть в общем альбоме</p>
-        <a class="btn-wine" target="_blank" href="https://disk.yandex.ru/d/PLx7JbboeV8e2Q">Смотреть фото</a>
-      </div>
+      <div class="photo-frame" style="margin-top:28px;"><img src="details.png" alt="Георгий и Дарья"></div>
     </div>
-    <div class="photo-frame" style="margin-top:28px;"><img src="details.png" alt="Георгий и Дарья"></div>
   </section>
 </div>
 
 <div class="wave-divider" style="background:#4A0D17;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#FAF6F0" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#FAF6F0"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#FAF6F0" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#FAF6F0"/>
   </svg>
 </div>
 
 <div class="band-wine">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
+    <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="rsvp" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Подтвердите</span><span class="caps-bottom">АНКЕТА ГОСТЯ</span></h2>
-    <p style="margin-bottom:24px;">Будем счастливы видеть именно вас!<br>Пожалуйста, подтвердите присутствие <strong>до 1 февраля 2027 г.</strong></p>
-    <form class="rsvp-box" id="rsvp-form">
-      <input type="text" class="rsvp-input" id="rsvp-name" placeholder="Ваше Имя и Фамилия" required>
-      <div class="q-label">Сможете ли Вы присутствовать на нашей свадьбе?</div>
-      <div class="yn-row" data-target="ans-wedding">
-        <div class="yn-btn" data-val="Да">Да</div>
-        <div class="yn-btn" data-val="Нет">Нет</div>
-      </div>
-      <input type="hidden" id="ans-wedding">
-      <div class="q-label">Будете ли Вы присутствовать на церемонии в ЗАГСе?</div>
-      <div class="yn-row" data-target="ans-zags">
-        <div class="yn-btn" data-val="Да">Да</div>
-        <div class="yn-btn" data-val="Нет">Нет</div>
-      </div>
-      <input type="hidden" id="ans-zags">
-      <button type="submit" class="btn-light" style="width:100%;margin-top:6px;">Отправить</button>
-      <p id="rsvp-msg" style="margin-top:14px;font-size:13px;color:var(--gold);"></p>
-    </form>
+    <h2 class="dual-title reveal-title"><span class="script-top">Подтвердите</span><span class="caps-bottom">АНКЕТА ГОСТЯ</span></h2>
+    <div class="reveal-up">
+      <p style="margin-bottom:24px;">Будем счастливы видеть именно вас!<br>Пожалуйста, подтвердите присутствие <strong>до 1 февраля 2027 г.</strong></p>
+      <form class="rsvp-box" id="rsvp-form">
+        <input type="text" class="rsvp-input" id="rsvp-name" placeholder="Ваше Имя и Фамилия" required>
+        <div class="q-label">Сможете ли Вы присутствовать на нашей свадьбе?</div>
+        <div class="yn-row" data-target="ans-wedding">
+          <div class="yn-btn" data-val="Да">Да</div>
+          <div class="yn-btn" data-val="Нет">Нет</div>
+        </div>
+        <input type="hidden" id="ans-wedding">
+        <div class="q-label">Будете ли Вы присутствовать на церемонии в ЗАГСе?</div>
+        <div class="yn-row" data-target="ans-zags">
+          <div class="yn-btn" data-val="Да">Да</div>
+          <div class="yn-btn" data-val="Нет">Нет</div>
+        </div>
+        <input type="hidden" id="ans-zags">
+        <button type="submit" class="btn-light" style="width:100%;margin-top:6px;">Отправить</button>
+        <p id="rsvp-msg" style="margin-top:14px;font-size:13px;color:var(--gold);"></p>
+      </form>
+    </div>
   </section>
 </div>
 
 <div class="wave-divider" style="background:#FAF6F0;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#4A0D17" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#4A0D17"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#4A0D17" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#4A0D17"/>
   </svg>
 </div>
 
 <div class="band-milk">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-30,85 C145,15 265,175 155,215 C75,245 145,55 355,105 C555,155 685,25 840,85" fill="none" stroke="rgba(74,13,23,0.13)" stroke-width="1.2"/>
+    <path d="M-20,515 C180,575 400,435 580,505 C690,550 630,405 720,435 C790,460 770,555 850,515" fill="none" stroke="rgba(74,13,23,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="contacts" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">Наши</span><span class="caps-bottom">КОНТАКТЫ</span></h2>
-    <p style="margin-bottom:30px;">Мы всегда на связи:</p>
-    <div class="contacts-grid">
-      <div class="contact-person">
-        <div class="avatar-slot"><img src="daria.JPG" alt="Дарья"></div>
-        <div class="contact-role">Дарья (невеста)</div>
-        <a class="contact-phone" href="tel:+79154170725">+7 (915) 417-07-25</a>
-        <div class="social-row">
-          <a class="social-btn" href="https://t.me/dobrydaria" target="_blank" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
-          <a class="social-btn" href="https://wa.me/79154170725" target="_blank" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-          <a class="social-btn" href="https://vk.ru/dobrydaria" target="_blank" title="ВКонтакте">VK</a>
+    <h2 class="dual-title reveal-title"><span class="script-top">Наши</span><span class="caps-bottom">КОНТАКТЫ</span></h2>
+    <div class="reveal-up">
+      <p style="margin-bottom:30px;">Мы всегда на связи:</p>
+      <div class="contacts-grid">
+        <div class="contact-person">
+          <div class="avatar-slot"><img src="daria.JPG" alt="Дарья"></div>
+          <div class="contact-role">Дарья (невеста)</div>
+          <a class="contact-phone" href="tel:+79154170725">+7 (915) 417-07-25</a>
+          <div class="social-row">
+            <a class="social-btn" href="https://t.me/dobrydaria" target="_blank" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
+            <a class="social-btn" href="https://wa.me/79154170725" target="_blank" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+            <a class="social-btn" href="https://vk.ru/dobrydaria" target="_blank" title="ВКонтакте">VK</a>
+          </div>
         </div>
-      </div>
-      <div class="contact-person">
-        <div class="avatar-slot"><img src="georgiy.JPG" alt="Георгий"></div>
-        <div class="contact-role">Георгий (жених)</div>
-        <a class="contact-phone" href="tel:+79775734629">+7 (977) 573-46-29</a>
-        <div class="social-row">
-          <a class="social-btn" href="https://t.me/Georg_247_Vasilev" target="_blank" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
-          <a class="social-btn" href="https://wa.me/79775734629" target="_blank" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-          <a class="social-btn" href="https://vk.ru/georg_vasilev" target="_blank" title="ВКонтакте">VK</a>
+        <div class="contact-person">
+          <div class="avatar-slot"><img src="georgiy.JPG" alt="Георгий"></div>
+          <div class="contact-role">Георгий (жених)</div>
+          <a class="contact-phone" href="tel:+79775734629">+7 (977) 573-46-29</a>
+          <div class="social-row">
+            <a class="social-btn" href="https://t.me/Georg_247_Vasilev" target="_blank" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></a>
+            <a class="social-btn" href="https://wa.me/79775734629" target="_blank" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+            <a class="social-btn" href="https://vk.ru/georg_vasilev" target="_blank" title="ВКонтакте">VK</a>
+          </div>
         </div>
       </div>
     </div>
@@ -580,22 +524,28 @@ body.locked{overflow:hidden;height:100vh;}
 </div>
 
 <div class="wave-divider" style="background:#4A0D17;">
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,0 L1200,0 L1200,24 Q1050,54 900,24 T600,24 T300,24 T0,24 Z" fill="#FAF6F0" opacity="0.22"/>
-    <path d="M0,0 L1200,0 L1200,18 Q1050,48 900,18 T600,18 T300,18 T0,18 Z" fill="#FAF6F0"/>
+  <svg viewBox="0 0 1200 48" preserveAspectRatio="none">
+    <path d="M0,0 L1200,0 L1200,26 C1050,52 900,4 750,26 C600,48 450,4 300,26 C150,48 50,12 0,26 Z" fill="#FAF6F0" opacity="0.28"/>
+    <path d="M0,0 L1200,0 L1200,20 C1050,44 900,0 750,20 C600,42 450,0 300,20 C150,42 50,8 0,20 Z" fill="#FAF6F0"/>
   </svg>
 </div>
 
 <div class="band-wine">
+  <svg class="threads-svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
+    <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
+  </svg>
   <section id="final" class="section-inner">
-    <h2 class="dual-title"><span class="script-top">С любовью</span><span class="caps-bottom">И ДО СКОРОЙ ВСТРЕЧИ!</span></h2>
-    <div class="photo-frame" style="border-color:rgba(250,246,240,0.2);"><img src="final.JPG" alt="Георгий и Дарья"></div>
-    <p style="margin-top:32px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);">До свадьбы осталось:</p>
-    <div class="cd-row">
-      <div class="cd-item"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Дней</div></div>
-      <div class="cd-item"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Часов</div></div>
-      <div class="cd-item"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Минут</div></div>
-      <div class="cd-item"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Секунд</div></div>
+    <h2 class="dual-title reveal-title"><span class="script-top">С любовью</span><span class="caps-bottom">И ДО СКОРОЙ ВСТРЕЧИ!</span></h2>
+    <div class="reveal-up">
+      <div class="photo-frame" style="border-color:rgba(250,246,240,0.2);"><img src="final.JPG" alt="Георгий и Дарья"></div>
+      <p style="margin-top:32px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);">До свадьбы осталось:</p>
+      <div class="cd-row">
+        <div class="cd-item"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Дней</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Часов</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Минут</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Секунд</div></div>
+      </div>
     </div>
   </section>
 </div>
@@ -621,18 +571,38 @@ if(g){
   const noun=isPlural?'людей':'человека';
   document.getElementById('welcome-body').innerHTML=`Приглашаем ${you1} разделить с нами радость особенного для нас события и стать частью нашей семейной истории!<br><br>Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без ${you1}, ${closeAdj} нам ${noun}.`;
 }
+
+function startHeroReveal(){
+  document.querySelectorAll('.hero-names, .hero-date').forEach(el=>el.classList.add('in-view'));
+}
+
 const ov=document.getElementById('envelope-overlay');
 const mus=document.getElementById('bg-music');
 const mbtn=document.getElementById('music-btn');
 document.getElementById('open-envelope-btn').addEventListener('click',()=>{
   ov.classList.add('opening');
   mus.play().then(()=>mbtn.classList.add('playing')).catch(()=>{});
-  setTimeout(()=>{ov.classList.add('opened');document.body.classList.remove('locked');},1650);
+  setTimeout(()=>{
+    ov.classList.add('opened');
+    document.body.classList.remove('locked');
+    startHeroReveal();
+  },1650);
 });
+
 mbtn.addEventListener('click',()=>{
   if(mus.paused){mus.play();mbtn.classList.add('playing');}
   else{mus.pause();mbtn.classList.remove('playing');}
 });
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal-title, .reveal-up').forEach(el=>observer.observe(el));
+
 window.addEventListener('scroll',()=>{
   const w=document.getElementById('tl-wrap');
   const f=document.getElementById('tl-fill');
@@ -645,6 +615,7 @@ window.addEventListener('scroll',()=>{
     el.classList.toggle('active',pct>=(i/(a.length-1))*95);
   });
 });
+
 document.querySelectorAll('.yn-row').forEach(row=>{
   row.querySelectorAll('.yn-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -654,6 +625,7 @@ document.querySelectorAll('.yn-row').forEach(row=>{
     });
   });
 });
+
 document.getElementById('rsvp-form').addEventListener('submit',e=>{
   e.preventDefault();
   const wAns=document.getElementById('ans-wedding').value;
@@ -662,6 +634,7 @@ document.getElementById('rsvp-form').addEventListener('submit',e=>{
   document.getElementById('rsvp-msg').textContent='Открываем форму для завершения отправки...';
   setTimeout(()=>window.open('https://forms.yandex.ru/u/6b2b44e697a3777caa1ea4b7','_blank'),400);
 });
+
 const target=new Date('2027-09-03T12:20:00+03:00').getTime();
 setInterval(()=>{
   const d=Math.max(0,target-Date.now());
