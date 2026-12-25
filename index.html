@@ -529,6 +529,7 @@ body.locked{overflow:hidden;height:100vh;}
         if(!val) return '';
         return count>1?`${i+1}. ${val}`:val;
       }).filter(Boolean);
+      const endpoint='https://formsubmit.co'+'/ajax/'+'dasha.dobrinina@mail.ru';
       const payload={
         _subject:'Ответ на свадьбу: '+(rawGuest||filled[0]||'Гость'),
         _template:'table',
@@ -539,7 +540,7 @@ body.locked{overflow:hidden;height:100vh;}
         'Церемония в ЗАГСе':zagsVal
       };
       try{
-        const res=await fetch('https://formsubmit.co',{
+        const res=await fetch(endpoint,{
           method:'POST',
           headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify(payload)
@@ -547,6 +548,8 @@ body.locked{overflow:hidden;height:100vh;}
         const data=await res.json();
         if(data.success==='true'||data.success===true){
           btn.style.display='none';
+          status.style.background='#eef5ea';
+          status.style.color='#2f4a22';
           status.textContent='Спасибо! Ваш ответ успешно отправлен. Будем очень рады встрече!';
           status.style.display='block';
         }else{
