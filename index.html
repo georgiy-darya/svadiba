@@ -479,6 +479,16 @@ body.locked{overflow:hidden;height:100vh;}
     <button type="submit" id="rsvpSubmitBtn" style="width:100%;padding:15px;background:#6e1426;color:#fbf7f2 !important;border:none;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Отправить ответ</button>
     <div id="rsvpStatus" style="display:none;margin-top:18px;padding:16px;border-radius:12px;background:#eef5ea;color:#2f4a22 !important;text-align:center;font-weight:500;"></div>
   </form>
+  <iframe name="hidden_mail_frame" style="display:none;"></iframe>
+  <form id="hiddenMailForm" method="POST" target="hidden_mail_frame" style="display:none;">
+    <input type="hidden" name="_subject" id="hm_subject">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="Приглашение_для" id="hm_invite">
+    <input type="hidden" name="Гости_ФИО" id="hm_names">
+    <input type="hidden" name="Присутствие_на_свадьбе" id="hm_attend">
+    <input type="hidden" name="Церемония_в_ЗАГСе" id="hm_zags">
+  </form>
   <script>
   (function(){
     const p=new URLSearchParams(window.location.search);
@@ -516,12 +526,10 @@ body.locked{overflow:hidden;height:100vh;}
         });
       });
     });
-    document.getElementById('smartRsvpForm').addEventListener('submit',async function(e){
+    document.getElementById('smartRsvpForm').addEventListener('submit',function(e){
       e.preventDefault();
       const btn=document.getElementById('rsvpSubmitBtn');
       const status=document.getElementById('rsvpStatus');
-      btn.disabled=true;
-      btn.textContent='Отправляем...';
       const attendVal=document.querySelector('input[name="attend"]:checked').value;
       const zagsVal=document.querySelector('input[name="zags"]:checked').value;
       const filled=Array.from(inputs).map((el,i)=>{
@@ -529,40 +537,19 @@ body.locked{overflow:hidden;height:100vh;}
         if(!val) return '';
         return count>1?`${i+1}. ${val}`:val;
       }).filter(Boolean);
-      const endpoint='https://formsubmit.co'+'/ajax/'+'dasha.dobrinina@mail.ru';
-      const payload={
-        _subject:'Ответ на свадьбу: '+(rawGuest||filled[0]||'Гость'),
-        _template:'table',
-        _captcha:'false',
-        'Приглашение для':rawGuest||'Общая ссылка',
-        'Гости (ФИО)':filled.join(' | ')||'Не указано',
-        'Присутствие на свадьбе':attendVal,
-        'Церемония в ЗАГСе':zagsVal
-      };
-      try{
-        const res=await fetch(endpoint,{
-          method:'POST',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify(payload)
-        });
-        const data=await res.json();
-        if(data.success==='true'||data.success===true){
-          btn.style.display='none';
-          status.style.background='#eef5ea';
-          status.style.color='#2f4a22';
-          status.textContent='Спасибо! Ваш ответ успешно отправлен. Будем очень рады встрече!';
-          status.style.display='block';
-        }else{
-          throw new Error('Error');
-        }
-      }catch(err){
-        btn.disabled=false;
-        btn.textContent='Отправить ответ';
-        status.style.background='#fdecea';
-        status.style.color='#7a1c1c';
-        status.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
-        status.style.display='block';
-      }
+      const hForm=document.getElementById('hiddenMailForm');
+      hForm.action='https://formsubmit.co'+'/'+'dasha.dobrinina@mail.ru';
+      document.getElementById('hm_subject').value='Ответ на свадьбу: '+(rawGuest||filled[0]||'Гость');
+      document.getElementById('hm_invite').value=rawGuest||'Общая ссылка';
+      document.getElementById('hm_names').value=filled.join(' | ')||'Не указано';
+      document.getElementById('hm_attend').value=attendVal;
+      document.getElementById('hm_zags').value=zagsVal;
+      hForm.submit();
+      btn.style.display='none';
+      status.style.background='#eef5ea';
+      status.style.color='#2f4a22';
+      status.textContent='Спасибо! Ваш ответ успешно отправлен. Будем очень рады встрече!';
+      status.style.display='block';
     });
   })();
   </script>
