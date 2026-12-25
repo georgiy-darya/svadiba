@@ -458,7 +458,7 @@ body.locked{overflow:hidden;height:100vh;}
   </svg>
 <section id="rsvp" class="section-inner" style="position:relative;z-index:2;">
   <h2 class="dual-title"><span class="script-top">Анкета</span><span class="caps-bottom">ГОСТЯ</span></h2>
-  <p style="margin-bottom:24px;max-width:540px;margin-left:auto;margin-right:auto;">Пожалуйста, подтвердите своё присутствие до 15 августа 2027 года:</p>
+  <p style="margin-bottom:24px;max-width:540px;margin-left:auto;margin-right:auto;">Пожалуйста, подтвердите своё присутствие до 1 февраля 2027 года:</p>
   <form id="smartRsvpForm" style="max-width:520px;margin:0 auto;text-align:left;background:rgba(255,255,255,0.92);padding:28px 24px;border-radius:18px;border:1px solid rgba(110,20,38,0.18);box-shadow:0 8px 24px rgba(110,20,38,0.12);color:#5a1220;">
     <div id="guestFieldsWrap"></div>
     <div style="margin-bottom:20px;">
@@ -532,7 +532,7 @@ body.locked{overflow:hidden;height:100vh;}
       if(attendVal==='partial') finalNames+=' (придут не в полном составе)';
       const yaWed=(attendVal==='no')?'false':'true';
       const yaZags=(zagsVal==='no')?'false':'true';
-      const base='https://forms.yandex.ru/u/6b2e575b6d2d734590668b37';
+      const base='https://yandex.ru';
       const url=`${base}?iframe=1&answer_short_text_9008997454031716=${encodeURIComponent(finalNames)}&answer_boolean_9008997455910936=${yaWed}&answer_boolean_9008997455927622=${yaZags}`;
       document.getElementById('yaPrefilledFrame').src=url;
       document.getElementById('smartRsvpForm').style.display='none';
