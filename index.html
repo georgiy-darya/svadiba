@@ -469,19 +469,16 @@ body.locked{overflow:hidden;height:100vh;}
       <label style="display:block;font-weight:600;margin-bottom:10px;color:#5a1220 !important;">Будете ли Вы присутствовать на церемонии в ЗАГСе?</label>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.22);color:#5a1220 !important;">
-          <input type="radio" name="zags" value="yes" required style="accent-color:#6e1426;width:18px;height:18px;"> <span style="color:#5a1220 !important;font-weight:500;">Да</span>
+          <input type="radio" name="zags" value="Да" required style="accent-color:#6e1426;width:18px;height:18px;"> <span style="color:#5a1220 !important;font-weight:500;">Да</span>
         </label>
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.22);color:#5a1220 !important;">
-          <input type="radio" name="zags" value="no" style="accent-color:#6e1426;width:18px;height:18px;"> <span style="color:#5a1220 !important;font-weight:500;">Нет</span>
+          <input type="radio" name="zags" value="Нет" style="accent-color:#6e1426;width:18px;height:18px;"> <span style="color:#5a1220 !important;font-weight:500;">Нет</span>
         </label>
       </div>
     </div>
-    <button type="submit" id="rsvpSubmitBtn" style="width:100%;padding:15px;background:#6e1426;color:#fbf7f2 !important;border:none;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Подтвердить</button>
+    <button type="submit" id="rsvpSubmitBtn" style="width:100%;padding:15px;background:#6e1426;color:#fbf7f2 !important;border:none;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Отправить ответ</button>
+    <div id="rsvpStatus" style="display:none;margin-top:18px;padding:16px;border-radius:12px;background:#eef5ea;color:#2f4a22 !important;text-align:center;font-weight:500;"></div>
   </form>
-  <div id="yaConfirmBox" style="display:none;max-width:520px;margin:0 auto;background:#fff;padding:20px 16px;border-radius:18px;box-shadow:0 8px 24px rgba(110,20,38,0.15);color:#5a1220;">
-    <p style="margin:0 0 12px;font-weight:600;color:#5a1220 !important;text-align:center;">Мы уже заполнили ваши ответы ниже — нажмите синюю кнопку «Отправить» для завершения:</p>
-    <iframe id="yaPrefilledFrame" src="" width="100%" height="460" frameborder="0" style="border:none;border-radius:12px;display:block;"></iframe>
-  </div>
   <script>
   (function(){
     const p=new URLSearchParams(window.location.search);
@@ -501,12 +498,12 @@ body.locked{overflow:hidden;height:100vh;}
     }
     const aWrap=document.getElementById('attendOptionsWrap');
     const opts=count>1?[
-      {v:'yes',t:'Да, с радостью придём'},
-      {v:'partial',t:'Придём не в полном составе'},
-      {v:'no',t:'К сожалению, не сможем'}
+      {v:'Да, с радостью придём',t:'Да, с радостью придём'},
+      {v:'Придём не в полном составе',t:'Придём не в полном составе'},
+      {v:'К сожалению, не сможем',t:'К сожалению, не сможем'}
     ]:[
-      {v:'yes',t:'Да, с радостью приду'},
-      {v:'no',t:'К сожалению, не смогу'}
+      {v:'Да, с радостью приду',t:'Да, с радостью приду'},
+      {v:'К сожалению, не смогу',t:'К сожалению, не смогу'}
     ];
     opts.forEach(o=>{
       aWrap.innerHTML+=`<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.22);color:#5a1220 !important;"><input type="radio" name="attend" value="${o.v}" required style="accent-color:#6e1426;width:18px;height:18px;"> <span style="color:#5a1220 !important;font-weight:500;">${o.t}</span></label>`;
@@ -515,12 +512,16 @@ body.locked{overflow:hidden;height:100vh;}
     document.querySelectorAll('input[name="attend"]').forEach(r=>{
       r.addEventListener('change',()=>{
         inputs.forEach((inp,idx)=>{
-          inp.required=(r.value==='yes')||(idx===0);
+          inp.required=(r.value.startsWith('Да'))||(idx===0);
         });
       });
     });
-    document.getElementById('smartRsvpForm').addEventListener('submit',function(e){
+    document.getElementById('smartRsvpForm').addEventListener('submit',async function(e){
       e.preventDefault();
+      const btn=document.getElementById('rsvpSubmitBtn');
+      const status=document.getElementById('rsvpStatus');
+      btn.disabled=true;
+      btn.textContent='Отправляем...';
       const attendVal=document.querySelector('input[name="attend"]:checked').value;
       const zagsVal=document.querySelector('input[name="zags"]:checked').value;
       const filled=Array.from(inputs).map((el,i)=>{
@@ -528,15 +529,37 @@ body.locked{overflow:hidden;height:100vh;}
         if(!val) return '';
         return count>1?`${i+1}. ${val}`:val;
       }).filter(Boolean);
-      let finalNames=filled.join(' | ');
-      if(attendVal==='partial') finalNames+=' (придут не в полном составе)';
-      const yaWed=(attendVal==='no')?'false':'true';
-      const yaZags=(zagsVal==='no')?'false':'true';
-      const base='https://yandex.ru';
-      const url=`${base}?iframe=1&answer_short_text_9008997454031716=${encodeURIComponent(finalNames)}&answer_boolean_9008997455910936=${yaWed}&answer_boolean_9008997455927622=${yaZags}`;
-      document.getElementById('yaPrefilledFrame').src=url;
-      document.getElementById('smartRsvpForm').style.display='none';
-      document.getElementById('yaConfirmBox').style.display='block';
+      const payload={
+        _subject:'Ответ на свадьбу: '+(rawGuest||filled[0]||'Гость'),
+        _template:'table',
+        _captcha:'false',
+        'Приглашение для':rawGuest||'Общая ссылка',
+        'Гости (ФИО)':filled.join(' | ')||'Не указано',
+        'Присутствие на свадьбе':attendVal,
+        'Церемония в ЗАГСе':zagsVal
+      };
+      try{
+        const res=await fetch('https://formsubmit.co',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify(payload)
+        });
+        const data=await res.json();
+        if(data.success==='true'||data.success===true){
+          btn.style.display='none';
+          status.textContent='Спасибо! Ваш ответ успешно отправлен. Будем очень рады встрече!';
+          status.style.display='block';
+        }else{
+          throw new Error('Error');
+        }
+      }catch(err){
+        btn.disabled=false;
+        btn.textContent='Отправить ответ';
+        status.style.background='#fdecea';
+        status.style.color='#7a1c1c';
+        status.textContent='Не удалось отправить. Проверьте интернет и попробуйте ещё раз.';
+        status.style.display='block';
+      }
     });
   })();
   </script>
