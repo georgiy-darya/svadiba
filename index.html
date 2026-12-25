@@ -456,29 +456,93 @@ body.locked{overflow:hidden;height:100vh;}
     <path d="M-40,110 C130,30 250,210 145,250 C65,280 125,85 330,135 C530,185 670,35 840,105" fill="none" stroke="rgba(250,246,240,0.14)" stroke-width="1.3"/>
     <path d="M-30,490 C160,560 380,415 560,495 C680,545 620,395 710,425 C780,450 760,545 850,505" fill="none" stroke="rgba(250,246,240,0.12)" stroke-width="1.2"/>
   </svg>
-  <section id="rsvp" class="section-inner">
-    <h2 class="dual-title reveal-title"><span class="script-top">Подтвердите</span><span class="caps-bottom">АНКЕТА ГОСТЯ</span></h2>
-    <div class="reveal-up">
-      <p style="margin-bottom:24px;">Будем счастливы видеть именно вас!<br>Пожалуйста, подтвердите присутствие <strong>до 1 февраля 2027 г.</strong></p>
-      <form class="rsvp-box" id="rsvp-form">
-        <input type="text" class="rsvp-input" id="rsvp-name" placeholder="Ваше Имя и Фамилия" required>
-        <div class="q-label">Сможете ли Вы присутствовать на нашей свадьбе?</div>
-        <div class="yn-row" data-target="ans-wedding">
-          <div class="yn-btn" data-val="Да">Да</div>
-          <div class="yn-btn" data-val="Нет">Нет</div>
-        </div>
-        <input type="hidden" id="ans-wedding">
-        <div class="q-label">Будете ли Вы присутствовать на церемонии в ЗАГСе?</div>
-        <div class="yn-row" data-target="ans-zags">
-          <div class="yn-btn" data-val="Да">Да</div>
-          <div class="yn-btn" data-val="Нет">Нет</div>
-        </div>
-        <input type="hidden" id="ans-zags">
-        <button type="submit" class="btn-light" style="width:100%;margin-top:6px;">Отправить</button>
-        <p id="rsvp-msg" style="margin-top:14px;font-size:13px;color:var(--gold);"></p>
-      </form>
+  <section id="rsvp" class="section-inner" style="position:relative;z-index:2;">
+  <h2 class="dual-title"><span class="script-top">Анкета</span><span class="caps-bottom">ГОСТЯ</span></h2>
+  <p style="margin-bottom:24px;max-width:540px;margin-left:auto;margin-right:auto;">Пожалуйста, подтвердите своё присутствие до 15 августа 2027 года:</p>
+  <form id="smartRsvpForm" style="max-width:520px;margin:0 auto;text-align:left;background:rgba(255,255,255,0.65);padding:28px 24px;border-radius:18px;border:1px solid rgba(110,20,38,0.15);box-shadow:0 8px 24px rgba(110,20,38,0.06);">
+    <div id="guestFieldsWrap"></div>
+    <div style="margin-bottom:20px;">
+      <label style="display:block;font-weight:600;margin-bottom:10px;color:#5a1220;">Сможете ли Вы присутствовать на нашей свадьбе?</label>
+      <div id="attendOptionsWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
-  </section>
+    <div id="zagsBlock" style="margin-bottom:24px;">
+      <label style="display:block;font-weight:600;margin-bottom:10px;color:#5a1220;">Будете ли Вы присутствовать на церемонии в ЗАГСе?</label>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.18);">
+          <input type="radio" name="zags" value="yes" required style="accent-color:#6e1426;width:18px;height:18px;"> <span>Да</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.18);">
+          <input type="radio" name="zags" value="no" style="accent-color:#6e1426;width:18px;height:18px;"> <span>Нет</span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" id="rsvpSubmitBtn" style="width:100%;padding:15px;background:#6e1426;color:#fbf7f2;border:none;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Отправить ответ</button>
+    <div id="rsvpStatus" style="display:none;margin-top:18px;padding:16px;border-radius:12px;background:#eef5ea;color:#2f4a22;text-align:center;font-weight:500;">Спасибо! Ваш ответ успешно записан. Будем очень рады встрече!</div>
+  </form>
+  <iframe name="hidden_yandex_target" id="hidden_yandex_target" style="display:none;"></iframe>
+  <form id="realYandexForm" action="https://yandex.ru" method="POST" target="hidden_yandex_target" style="display:none;">
+    <input type="hidden" name="answer_short_text_9008997252646654" id="ya_names">
+    <input type="hidden" name="answer_choices_9008997252709130" id="ya_wedding">
+    <input type="hidden" name="answer_choices_9008997252806886" id="ya_zags">
+  </form>
+  <script>
+  (function(){
+    const p=new URLSearchParams(window.location.search);
+    const rawGuest=(p.get('guest')||'').trim();
+    let count=parseInt(p.get('c')||'0',10);
+    if(!count){
+      if(!rawGuest) count=1;
+      else{
+        const parts=rawGuest.split(/,|\s+и\s+/i).filter(Boolean);
+        count=parts.length>1?parts.length:(/семья/i.test(rawGuest)?2:1);
+      }
+    }
+    const fWrap=document.getElementById('guestFieldsWrap');
+    for(let i=1;i<=count;i++){
+      const lbl=count===1?'Ваше имя и фамилия':`Имя и фамилия ${i} гостя`;
+      fWrap.innerHTML+=`<div style="margin-bottom:16px;"><label style="display:block;font-weight:600;margin-bottom:6px;color:#5a1220;">${lbl}</label><input type="text" class="rsvp-guest-input" placeholder="Например: Иван Иванов" ${i===1?'required':''} style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(110,20,38,0.25);background:#fff;font-size:15px;"></div>`;
+    }
+    const aWrap=document.getElementById('attendOptionsWrap');
+    const opts=count>1?[
+      {v:'yes',t:'Да, с радостью придём'},
+      {v:'partial',t:'Придём не в полном составе'},
+      {v:'no',t:'К сожалению, не сможем'}
+    ]:[
+      {v:'yes',t:'Да, с радостью приду'},
+      {v:'no',t:'К сожалению, не смогу'}
+    ];
+    opts.forEach(o=>{
+      aWrap.innerHTML+=`<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 14px;background:#fff;border-radius:10px;border:1px solid rgba(110,20,38,0.18);"><input type="radio" name="attend" value="${o.v}" required style="accent-color:#6e1426;width:18px;height:18px;"> <span>${o.t}</span></label>`;
+    });
+    const inputs=document.querySelectorAll('.rsvp-guest-input');
+    document.querySelectorAll('input[name="attend"]').forEach(r=>{
+      r.addEventListener('change',()=>{
+        inputs.forEach((inp,idx)=>{
+          inp.required=(r.value==='yes')||(idx===0);
+        });
+      });
+    });
+    document.getElementById('smartRsvpForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const attendVal=document.querySelector('input[name="attend"]:checked').value;
+      const zagsVal=document.querySelector('input[name="zags"]:checked').value;
+      const filled=Array.from(inputs).map((el,i)=>{
+        const val=el.value.trim();
+        if(!val) return '';
+        return count>1?`${i+1}. ${val}`:val;
+      }).filter(Boolean);
+      let finalNames=filled.join(' | ');
+      if(attendVal==='partial') finalNames+=' (придут не в полном составе)';
+      document.getElementById('ya_names').value=finalNames||(rawGuest||'Гость');
+      document.getElementById('ya_wedding').value=(attendVal==='no')?'1797998031835':'9008997252709140';
+      document.getElementById('ya_zags').value=(zagsVal==='no')?'1797998109594':'9008997252806896';
+      document.getElementById('realYandexForm').submit();
+      document.getElementById('rsvpSubmitBtn').style.display='none';
+      document.getElementById('rsvpStatus').style.display='block';
+    });
+  })();
+  </script>
+</section>
 </div>
 
 <div class="wave-divider" style="background:#FAF6F0;">
