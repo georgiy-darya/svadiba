@@ -629,201 +629,95 @@ body.locked{overflow:hidden;height:100vh;}
     </div>
   </section>
 </div>
-
 <script>
-const p=new URLSearchParams(window.location.search);
-const g=p.get('guest');
-const t=p.get('t');
-const sal=p.get('sal');
-if(g){
-  const clean=g.trim();
-  document.getElementById('rsvp-name').value=clean;
-  document.getElementById('guest-names').textContent=clean.toUpperCase()+'!';
-  const isPlural=clean.includes(' и ')||clean.includes(',');
-  const maleEndsA=['никита','илья','саша','дима','женя','лёша','леша','миша','коля','ваня','петя','вася','серёжа','сережа','андрюша','кузьма','фома','лука','данила'];
-  const lower=clean.toLowerCase();
-  const isFem=!isPlural&&(lower.endsWith('а')||lower.endsWith('я'))&&!maleEndsA.some(m=>lower===m||lower.startsWith(m+' '));
-  let salText=sal||(isPlural?'Дорогие':(isFem?'Дорогая':'Дорогой'));
-  document.getElementById('guest-salutation').textContent=salText;
-  const isVy=t==='vy';
-  const you1=isVy?'Вас':(isPlural?'вас':'тебя');
-  const closeAdj=isPlural?'близких и дорогих':'близкого и дорогого';
-  const noun=isPlural?'людей':'человека';
-  document.getElementById('welcome-body').innerHTML=`Приглашаем ${you1} разделить с нами радость особенного для нас события и стать частью нашей семейной истории!<br><br>Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без ${you1}, ${closeAdj} нам ${noun}.`;
+const p = new URLSearchParams(window.location.search);
+const g = p.get('guest');
+const t = p.get('t');
+const sal = p.get('sal');
+if (g) {
+  const clean = g.trim();
+  const namesEl = document.getElementById('guest-names');
+  if (namesEl) namesEl.textContent = clean.toUpperCase() + '!';
+  const isPlural = clean.includes(' и ') || clean.includes(',');
+  const maleEndsA = ['никита','илья','саша','дима','женя','лёша','леша','миша','коля','ваня','петя','вася','серёжа','сережа','андрюша','кузьма','фома','лука','данила'];
+  const lower = clean.toLowerCase();
+  const isFem = !isPlural && (lower.endsWith('а') || lower.endsWith('я')) && !maleEndsA.some(m => lower === m || lower.startsWith(m + ' '));
+  const salText = sal || (isPlural ? 'Дорогие' : (isFem ? 'Дорогая' : 'Дорогой'));
+  const salEl = document.getElementById('guest-salutation');
+  if (salEl) salEl.textContent = salText;
+  const isVy = t === 'vy';
+  const you1 = isVy ? 'Вас' : (isPlural ? 'вас' : 'тебя');
+  const closeAdj = isPlural ? 'близких и дорогих' : 'близкого и дорогого';
+  const noun = isPlural ? 'людей' : 'человека';
+  const bodyEl = document.getElementById('welcome-body');
+  if (bodyEl) {
+    bodyEl.innerHTML = `Приглашаем ${you1} разделить с нами радость особенного для нас события и стать частью нашей семейной истории!<br><br>Совсем скоро состоится наша <strong>СВАДЬБА!</strong> И мы не представляем этот праздник без ${you1}, ${closeAdj} нам ${noun}.`;
+  }
 }
 
-function startHeroReveal(){
-  document.querySelectorAll('.hero-names, .hero-date').forEach(el=>el.classList.add('in-view'));
+function startHeroReveal() {
+  document.querySelectorAll('.hero-names, .hero-date').forEach(el => el.classList.add('in-view'));
 }
 
-const ov=document.getElementById('envelope-overlay');
-const mus=document.getElementById('bg-music');
-const mbtn=document.getElementById('music-btn');
-document.getElementById('open-envelope-btn').addEventListener('click',()=>{
-  ov.classList.add('opening');
-  mus.play().then(()=>mbtn.classList.add('playing')).catch(()=>{});
-  setTimeout(()=>{
-    ov.classList.add('opened');
-    document.body.classList.remove('locked');
-    startHeroReveal();
-  },1650);
-});
-
-mbtn.addEventListener('click',()=>{
-  if(mus.paused){mus.play();mbtn.classList.add('playing');}
-  else{mus.pause();mbtn.classList.remove('playing');}
-});
-
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('in-view');
-    }
+const ov = document.getElementById('envelope-overlay');
+const mus = document.getElementById('bg-music');
+const mbtn = document.getElementById('music-btn');
+const openBtn = document.getElementById('open-envelope-btn');
+if (openBtn && ov) {
+  openBtn.addEventListener('click', () => {
+    ov.classList.add('opening');
+    if (mus) mus.play().then(() => mbtn && mbtn.classList.add('playing')).catch(() => {});
+    setTimeout(() => {
+      ov.classList.add('opened');
+      document.body.classList.remove('locked');
+      startHeroReveal();
+    }, 1650);
   });
-},{threshold:0.15});
-document.querySelectorAll('.reveal-title, .reveal-up').forEach(el=>observer.observe(el));
+}
 
-window.addEventListener('scroll',()=>{
-  const w=document.getElementById('tl-wrap');
-  const f=document.getElementById('tl-fill');
-  if(!w||!f)return;
-  const r=w.getBoundingClientRect();
-  let pct=((window.innerHeight*0.65-r.top)/r.height)*100;
-  pct=Math.max(0,Math.min(100,pct));
-  f.style.height=pct+'%';
-  document.querySelectorAll('.tl-item').forEach((el,i,a)=>{
-    el.classList.toggle('active',pct>=(i/(a.length-1))*95);
+if (mbtn && mus) {
+  mbtn.addEventListener('click', () => {
+    if (mus.paused) { mus.play(); mbtn.classList.add('playing'); }
+    else { mus.pause(); mbtn.classList.remove('playing'); }
   });
-});
+}
 
-document.querySelectorAll('.yn-row').forEach(row=>{
-  row.querySelectorAll('.yn-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      row.querySelectorAll('.yn-btn').forEach(b=>b.classList.remove('selected'));
-      btn.classList.add('selected');
-      document.getElementById(row.dataset.target).value=btn.dataset.val;
-    });
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('in-view');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal-title, .reveal-up').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  const w = document.getElementById('tl-wrap');
+  const f = document.getElementById('tl-fill');
+  if (!w || !f) return;
+  const r = w.getBoundingClientRect();
+  let pct = ((window.innerHeight * 0.65 - r.top) / r.height) * 100;
+  pct = Math.max(0, Math.min(100, pct));
+  f.style.height = pct + '%';
+  document.querySelectorAll('.tl-item').forEach((el, i, a) => {
+    el.classList.toggle('active', pct >= (i / (a.length - 1)) * 95);
   });
 });
 
-document.getElementById('rsvp-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const wAns=document.getElementById('ans-wedding').value;
-  const zAns=document.getElementById('ans-zags').value;
-  if(!wAns||!zAns){alert('Пожалуйста, ответьте на оба вопроса (Да или Нет)');return;}
-  document.getElementById('rsvp-msg').textContent='Открываем форму для завершения отправки...';
-  setTimeout(()=>window.open('https://forms.yandex.ru/u/6b2b44e697a3777caa1ea4b7','_blank'),400);
-});
-
-const target=new Date('2027-09-03T12:20:00+03:00').getTime();
-setInterval(()=>{
-  const d=Math.max(0,target-Date.now());
-  document.getElementById('cd-d').textContent=Math.floor(d/86400000);
-  document.getElementById('cd-h').textContent=String(Math.floor((d/3600000)%24)).padStart(2,'0');
-  document.getElementById('cd-m').textContent=String(Math.floor((d/60000)%60)).padStart(2,'0');
-  document.getElementById('cd-s').textContent=String(Math.floor((d/1000)%60)).padStart(2,'0');
-},1000);
+const target = new Date('2027-09-03T12:20:00+03:00').getTime();
+function updateCd() {
+  const d = Math.max(0, target - Date.now());
+  const elD = document.getElementById('cd-d');
+  const elH = document.getElementById('cd-h');
+  const elM = document.getElementById('cd-m');
+  const elS = document.getElementById('cd-s');
+  if (elD) elD.textContent = Math.floor(d / 86400000);
+  if (elH) elH.textContent = String(Math.floor((d / 3600000) % 24)).padStart(2, '0');
+  if (elM) elM.textContent = String(Math.floor((d / 60000) % 60)).padStart(2, '0');
+  if (elS) elS.textContent = String(Math.floor((d / 1000) % 60)).padStart(2, '0');
+}
+updateCd();
+setInterval(updateCd, 1000);
 </script>
-<style>.soap-bubble{position:fixed;bottom:-80px;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:9998;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.2) 35%,rgba(212,175,135,.18) 65%,rgba(110,20,38,.22) 92%,rgba(255,255,255,.6) 100%);box-shadow:inset 0 0 8px rgba(255,255,255,.6),0 2px 10px rgba(110,20,38,.12);animation:bubbleFloat linear forwards;transition:transform .15s ease-out,opacity .15s ease-out}.soap-bubble::after{content:'';position:absolute;top:16%;left:20%;width:26%;height:14%;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-35deg)}.soap-bubble.popping{transform:scale(1.65)!important;opacity:0!important;pointer-events:none}@keyframes bubbleFloat{0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}12%{opacity:.85}50%{transform:translateY(-55vh) translateX(var(--sway)) scale(1)}88%{opacity:.8}100%{transform:translateY(-115vh) translateX(calc(var(--sway)*-.6)) scale(1.05);opacity:0}}</style><script>(function(){function s(){if(document.hidden)return;const b=document.createElement('div');b.className='soap-bubble';const z=Math.floor(Math.random()*32)+22,l=Math.random()*92+2,d=(Math.random()*7+9).toFixed(1),w=(Math.random()*50-25).toFixed(0)+'px';b.style.width=z+'px';b.style.height=z+'px';b.style.left=l+'vw';b.style.animationDuration=d+'s';b.style.setProperty('--sway',w);const p=function(e){e.stopPropagation();b.classList.add('popping');setTimeout(()=>b.remove(),180)};b.addEventListener('click',p);b.addEventListener('touchstart',p,{passive:true});document.body.appendChild(b);setTimeout(()=>{if(b.parentNode)b.remove()},d*1000+100)}setInterval(s,1400);for(let i=0;i<4;i++)setTimeout(s,i*400)})();</script>
-<script>
-(function(){
-  const target = new Date('2027-09-03T15:00:00+03:00').getTime();
-  function updateTimer() {
-    const now = Date.now();
-    const diff = Math.max(0, target - now);
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    const elD = document.getElementById('cd-d');
-    const elH = document.getElementById('cd-h');
-    const elM = document.getElementById('cd-m');
-    const elS = document.getElementById('cd-s');
-    if (elD) elD.textContent = String(d).padStart(2, '0');
-    if (elH) elH.textContent = String(h).padStart(2, '0');
-    if (elM) elM.textContent = String(m).padStart(2, '0');
-    if (elS) elS.textContent = String(s).padStart(2, '0');
-  }
-  updateTimer();
-  setInterval(updateTimer, 1000);
-})();
-</script>
-<script>
-window.addEventListener('DOMContentLoaded', function() {
-  try {
-    var seal = document.querySelector('.wax-seal, #waxSeal, .envelope-seal, [onclick*="open"]');
-    var overlay = document.getElementById('envelopeOverlay') || document.querySelector('.envelope-overlay, .cover-overlay');
-    if (seal && overlay) {
-      seal.style.cursor = 'pointer';
-      seal.addEventListener('click', function() {
-        overlay.classList.add('opened', 'open', 'is-open');
-        var audio = document.getElementById('bgMusic') || document.querySelector('audio');
-        if (audio) { audio.play().catch(function(){}); }
-        setTimeout(function() {
-          overlay.style.opacity = '0';
-          overlay.style.pointerEvents = 'none';
-          setTimeout(function() { overlay.style.display = 'none'; }, 800);
-        }, 1600);
-      });
-    }
-
-    var targetDate = new Date(2027, 8, 3, 12, 45, 0).getTime();
-    function updateCountdown() {
-      var diff = Math.max(0, targetDate - Date.now());
-      var vals = [
-        Math.floor(diff / 86400000),
-        Math.floor((diff % 86400000) / 3600000),
-        Math.floor((diff % 3600000) / 60000),
-        Math.floor((diff % 60000) / 1000)
-      ];
-      var ids = ['cd-d', 'cd-h', 'cd-m', 'cd-s'];
-      for (var i = 0; i < 4; i++) {
-        var el = document.getElementById(ids[i]);
-        if (el) el.textContent = vals[i] < 10 ? '0' + vals[i] : String(vals[i]);
-      }
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    var params = new URLSearchParams(window.location.search);
-    var guestRaw = (params.get('guest') || '').trim();
-    if (guestRaw) {
-      var tone = (params.get('t') || '').toLowerCase();
-      var isPlural = guestRaw.indexOf(',') !== -1 || /\s+и\s+/i.test(guestRaw) || /^(семья|дорогие)/i.test(guestRaw);
-      var firstWord = guestRaw.split(/\s+/)[0];
-      var isFem = !isPlural && /(а|я)$/i.test(firstWord) && !/^(дядя|никита|илья|лука|кузьма|фома)$/i.test(firstWord);
-      var prefix = isPlural ? 'Дорогие' : (isFem ? 'Дорогая' : 'Дорогой');
-
-      var h2List = document.querySelectorAll('h2');
-      for (var j = 0; j < h2List.length; j++) {
-        if (h2List[j].textContent.indexOf('РОДНЫЕ И БЛИЗКИЕ') !== -1) {
-          h2List[j].textContent = prefix + ' ' + guestRaw.toUpperCase() + '!';
-        }
-      }
-
-      var useYouPlural = isPlural || tone === 'vy';
-      var pTags = document.querySelectorAll('p');
-      for (var k = 0; k < pTags.length; k++) {
-        var html = pTags[k].innerHTML;
-        if (html.indexOf('Приглашаем Вас') !== -1 || html.indexOf('без Вас') !== -1) {
-          if (!useYouPlural) {
-            html = html
-              .replace(/Приглашаем Вас/g, 'Приглашаем тебя')
-              .replace(/без Вас,\s*близких и дорогих нам людей/g, 'без тебя, близкого и дорогого нам человека')
-              .replace(/без Вас/g, 'без тебя');
-          } else if (tone !== 'vy') {
-            html = html
-              .replace(/Приглашаем Вас/g, 'Приглашаем вас')
-              .replace(/без Вас/g, 'без вас');
-          }
-          pTags[k].innerHTML = html;
-        }
-      }
-    }
-  } catch (err) {
-    console.error(err);
-  }
-});
-</script>
+<style>.soap-bubble{position:fixed;bottom:-80px;border-radius:50%;pointer-events:auto;cursor:pointer;z-index:9998;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,.2) 35%,rgba(212,175,135,.18) 65%,rgba(110,20,38,.22) 92%,rgba(255,255,255,.6) 100%);box-shadow:inset 0 0 8px rgba(255,255,255,.6),0 2px 10px rgba(110,20,38,.12);animation:bubbleFloat linear forwards;transition:transform .15s ease-out,opacity .15s ease-out}.soap-bubble::after{content:'';position:absolute;top:16%;left:20%;width:26%;height:14%;border-radius:50%;background:rgba(255,255,255,.8);transform:rotate(-35deg)}.soap-bubble.popping{transform:scale(1.65)!important;opacity:0!important;pointer-events:none}@keyframes bubbleFloat{0%{transform:translateY(0) translateX(0) scale(.85);opacity:0}12%{opacity:.85}50%{transform:translateY(-55vh) translateX(var(--sway)) scale(1)}88%{opacity:.8}100%{transform:translateY(-115vh) translateX(calc(var(--sway)*-.6)) scale(1.05);opacity:0}}</style>
+<script>(function(){function s(){if(document.hidden)return;const b=document.createElement('div');b.className='soap-bubble';const z=Math.floor(Math.random()*32)+22,l=Math.random()*92+2,d=(Math.random()*7+9).toFixed(1),w=(Math.random()*50-25).toFixed(0)+'px';b.style.width=z+'px';b.style.height=z+'px';b.style.left=l+'vw';b.style.animationDuration=d+'s';b.style.setProperty('--sway',w);const p=function(e){e.stopPropagation();b.classList.add('popping');setTimeout(()=>b.remove(),180)};b.addEventListener('click',p);b.addEventListener('touchstart',p,{passive:true});document.body.appendChild(b);setTimeout(()=>{if(b.parentNode)b.remove()},d*1000+100)}setInterval(s,1400);for(let i=0;i<4;i++)setTimeout(s,i*400)})();</script>
 </body>
 </html>
