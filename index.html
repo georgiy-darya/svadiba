@@ -748,5 +748,63 @@ setInterval(()=>{
   setInterval(updateTimer, 1000);
 })();
 </script>
+<script>
+(function() {
+  // 1. Обратный отсчёт до 3 сентября 2027 (12:45)
+  var targetDate = new Date(2027, 8, 3, 12, 45, 0).getTime();
+  function updateCountdown() {
+    var diff = Math.max(0, targetDate - Date.now());
+    var vals = [
+      Math.floor(diff / 86400000),
+      Math.floor((diff % 86400000) / 3600000),
+      Math.floor((diff % 3600000) / 60000),
+      Math.floor((diff % 60000) / 1000)
+    ];
+    ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = vals[i] < 10 ? '0' + vals[i] : String(vals[i]);
+    });
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 2. Персональное обращение и склонение из ссылки (?guest=...&t=...)
+  var params = new URLSearchParams(window.location.search);
+  var guestRaw = (params.get('guest') || '').trim();
+  if (!guestRaw) return;
+
+  var tone = (params.get('t') || '').toLowerCase();
+  var isPlural = /,|\s+и\s+/i.test(guestRaw) || /^(семья|дорогие)/i.test(guestRaw);
+  var isFem = !isPlural && /(а|я)$/i.test(guestRaw.split(/\s+/)[0]) && !/^(дядя|никита|илья|лука|кузьма|фома)$/i.test(guestRaw.split(/\s+/)[0]);
+
+  var prefix = isPlural ? 'Дорогие' : (isFem ? 'Дорогая' : 'Дорогой');
+  var h2List = document.querySelectorAll('h2');
+  h2List.forEach(function(h2) {
+    if (h2.textContent.indexOf('РОДНЫЕ И БЛИЗКИЕ') !== -1) {
+      h2.innerHTML = prefix + ' ' + guestRaw.toUpperCase() + '!';
+    }
+  });
+
+  // Склонение текста приглашения под обращением
+  var useYouPlural = isPlural || tone === 'vy';
+  var pTags = document.querySelectorAll('p');
+  pTags.forEach(function(p) {
+    var html = p.innerHTML;
+    if (html.indexOf('Приглашаем Вас') !== -1 || html.indexOf('без Вас') !== -1) {
+      if (!useYouPlural) {
+        html = html
+          .replace(/Приглашаем Вас/g, 'Приглашаем тебя')
+          .replace(/без Вас,\s*близких и дорогих нам людей/g, 'без тебя, близкого и дорогого нам человека')
+          .replace(/без Вас/g, 'без тебя');
+      } else if (tone !== 'vy') {
+        html = html
+          .replace(/Приглашаем Вас/g, 'Приглашаем вас')
+          .replace(/без Вас/g, 'без вас');
+      }
+      p.innerHTML = html;
+    }
+  });
+})();
+</script>
 </body>
 </html>
