@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Свадебное приглашение — Георгий и Дарья | 03.09.2027</title>
+  <script>
+(function(){
+  var wasPlaying = false;
+  function pauseOnHide() {
+    var audio = document.getElementById('bg-music');
+    var btn = document.getElementById('music-btn');
+    if (audio && !audio.paused) {
+      wasPlaying = true;
+      audio.pause();
+      if (btn) btn.classList.remove('playing');
+    }
+  }
+  function resumeOnShow() {
+    var audio = document.getElementById('bg-music');
+    var btn = document.getElementById('music-btn');
+    if (audio && wasPlaying) {
+      wasPlaying = false;
+      audio.play().then(function(){
+        if (btn) btn.classList.add('playing');
+      }).catch(function(){});
+    }
+  }
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) pauseOnHide();
+    else resumeOnShow();
+  });
+  window.addEventListener('pagehide', pauseOnHide);
+  window.addEventListener('blur', pauseOnHide);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
