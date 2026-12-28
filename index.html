@@ -832,5 +832,65 @@ setInterval(updateCd, 1000);
   window.addEventListener('blur', pauseOnHide);
 })();
 </script>
+<style>
+#scroll-hint {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(42, 18, 22, 0.58);
+  background: rgba(250, 246, 240, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(42, 18, 22, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  animation: hintFloat 2.2s ease-in-out infinite;
+  white-space: nowrap;
+}
+#scroll-hint.visible {
+  opacity: 1;
+}
+@keyframes hintFloat {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+</style>
+<div id="scroll-hint">пролистайте вниз ↓</div>
+<script>
+(function(){
+  var hint = document.getElementById('scroll-hint');
+  var openBtn = document.getElementById('open-envelope-btn');
+  var timerStarted = false;
+
+  function showHintAfterDelay() {
+    if (timerStarted) return;
+    timerStarted = true;
+    setTimeout(function() {
+      if (window.scrollY < 40 && hint) {
+        hint.classList.add('visible');
+      }
+    }, 3500);
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', showHintAfterDelay);
+  }
+
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 30 && hint) {
+      hint.classList.remove('visible');
+    }
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
