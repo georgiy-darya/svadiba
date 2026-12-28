@@ -718,7 +718,7 @@ const g = p.get('guest');
 const t = p.get('t');
 const sal = p.get('sal');
 if (g) {
-  const clean = g.trim();
+  const clean = g.trim().replace(/Ренат/gi, 'Ринат');
   const namesEl = document.getElementById('guest-names');
   if (namesEl) namesEl.textContent = clean.toUpperCase() + '!';
   const isPlural = clean.includes(' и ') || clean.includes(',');
